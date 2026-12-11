@@ -789,10 +789,11 @@ body[data-page=home] .home-offers .offer-card:hover{transform:none;box-shadow:no
 .rutgers-talk figure{margin:0}
 .rutgers-talk figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:35% center}
 .rutgers-talk figcaption{font:13px/1.5 var(--sans);color:var(--muted);padding-top:10px}
+.rutgers-talk-video{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1fr);gap:clamp(24px,4vw,54px);align-items:center;padding-top:24px}.rutgers-talk-video h3{font-size:clamp(25px,2.6vw,36px);margin:12px 0}.rutgers-talk-video .podcast-video{width:100%}
 .event-list-card--text{grid-template-columns:1fr}
 [data-upcoming-section][hidden]{display:none!important}
 body[data-page=training] .training-hero-grid img{object-position:28% center}
-@media(max-width:800px){.rutgers-talk{grid-template-columns:1fr}.rutgers-talk figure img{aspect-ratio:16/10}}
+@media(max-width:800px){.rutgers-talk{grid-template-columns:1fr}.rutgers-talk figure img{aspect-ratio:16/10}.rutgers-talk-video{grid-template-columns:1fr;padding-top:8px}}
 
 /* A lighter editorial system for navigation, resources, and writing. */
 body{background:#fbfdff}

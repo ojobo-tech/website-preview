@@ -21,6 +21,8 @@ test('Ari publishes the complete dictionary with distinct, crawlable term pages'
   const sample = await read('dist/ari/ai-agents/index.html');
   assert.match(sample, /AI Agents/);
   assert.match(sample, /aria-label="Explanation lens"/);
+  assert.match(sample, /Multi-Agent System/);
+  assert.doesNotMatch(sample, /href="\/ari\/accuracy\/"/);
   assert.match(sample, /application\/ld\+json/);
   assert.match(await read('dist/resources/index.html'), /Ari: the AI dictionary/);
   if (process.env.SITE_PREVIEW !== 'true') assert.match(await read('dist/sitemap.xml'), /\/ari\/ai-agents\//);
