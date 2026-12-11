@@ -12,6 +12,20 @@ const root = resolve(import.meta.dirname, '..');
 const read = file => readFile(join(root, file), 'utf8');
 const data = JSON.parse(await read('content/site-content.json'));
 
+test('Ari publishes the complete dictionary with distinct, crawlable term pages', async () => {
+  const terms = JSON.parse(await read('assets/ari-terms.json'));
+  assert.equal(terms.length, 471);
+  assert.equal(new Set(terms.map(term => term.name)).size, terms.length);
+  assert.equal(new Set(terms.map(term => term.category)).size, 8);
+  for (const term of terms) for (const lens of ['plain', 'technical', 'leadership']) assert.ok(term[lens]?.trim(), `${term.name} is missing ${lens}`);
+  const sample = await read('dist/ari/ai-agents/index.html');
+  assert.match(sample, /AI Agents/);
+  assert.match(sample, /aria-label="Explanation lens"/);
+  assert.match(sample, /application\/ld\+json/);
+  assert.match(await read('dist/resources/index.html'), /Ari: the AI dictionary/);
+  if (process.env.SITE_PREVIEW !== 'true') assert.match(await read('dist/sitemap.xml'), /\/ari\/ai-agents\//);
+});
+
 test('content catalog has the editable collections and valid IDs', () => {
   assert.equal(data.version, 1);
   for (const kind of ['essays', 'projects', 'research', 'events', 'reading']) {
@@ -502,9 +516,10 @@ test('a sample publication builds its pages while a draft stays private', async 
   const fixture = await mkdtemp(join(tmpdir(), 'ojobo-publish-test-'));
   try {
     for (const folder of ['scripts', 'content', 'assets']) await mkdir(join(fixture, folder));
-    for (const file of ['scripts/build-content.mjs', 'scripts/render-page-content.mjs', 'scripts/render-list-content.mjs', 'site.css', 'site-conversion.css', 'site.js', 'content-render.js', 'article.js', 'start-here.js', 'contact.js']) {
+    for (const file of ['scripts/build-content.mjs', 'scripts/render-page-content.mjs', 'scripts/render-list-content.mjs', 'site.css', 'site-conversion.css', 'ari.css', 'site.js', 'content-render.js', 'article.js', 'start-here.js', 'contact.js', 'ari.js']) {
       await copyFile(join(root, file), join(fixture, file));
     }
+    await copyFile(join(root, 'assets', 'ari-terms.json'), join(fixture, 'assets', 'ari-terms.json'));
     await copyFile(join(root, 'content', 'analytics.json'), join(fixture, 'content', 'analytics.json'));
     const sample = structuredClone(data);
     sample.essays.push({ ...sample.essays[0], id: 'sample-essay', title: 'Sample Essay', body: '## A section\nA **bold** idea and a [source](https://example.com).', publishedAt: '2026-10-18', tags: ['Systems'], audio: 'assets/sample.mp3', questions: [{ question: 'What changes?', answer: 'The example changes.' }], status: 'published' });

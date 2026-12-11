@@ -27,6 +27,15 @@ const withSiteSettings = markup => siteSettingsScript ? markup.replace(/<script 
 const publicBase = preview ? 'https://ojobo-tech.github.io/website-preview/' : 'https://ojoboagboeje.com/';
 const sitePath = preview ? '/website-preview/' : '/';
 const identityImagePath = 'assets/ojobo-mark.jpg';
+const ariTerms = JSON.parse(await readFile(join(root, 'assets', 'ari-terms.json'), 'utf8'));
+const ariSlug = name => String(name).normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+if (!Array.isArray(ariTerms) || ariTerms.length !== 471) throw new Error('Ari dictionary must contain 471 terms.');
+const ariSlugs = new Set();
+for (const term of ariTerms) {
+  const slug = ariSlug(term.name);
+  if (!slug || ariSlugs.has(slug) || ![term.category, term.plain, term.technical, term.leadership].every(value => typeof value === 'string' && value.trim())) throw new Error(`Invalid Ari term: ${term.name}`);
+  ariSlugs.add(slug);
+}
 const withIdentityIcon = markup => markup.replace(/<\/head>/i, `<link rel="icon" type="image/jpeg" sizes="512x512" href="${sitePath}${identityImagePath}"></head>`);
 const cleanPath = filename => filename === 'index.html' ? publicBase : `${publicBase}${filename.replace(/\.html$/, '')}/`;
 const withCleanRoutes = markup => markup
@@ -215,6 +224,8 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
     const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
     const ready = withIdentityIcon(withCleanRoutes(withDiscoveryMetadata(renderListContent(withSiteSettings(edited), entry.name, content, today)
       .replace(/href="site\.css"/g, `href="site.css?v=${cssVersion}"`)
+      .replace(/href="ari\.css"/g, `href="ari.css?v=${cssVersion}"`)
+      .replace(/src="ari\.js"/g, `src="ari.js?v=${siteJsVersion}"`)
       .replace(/src="site\.js"/g, `src="site.js?v=${siteJsVersion}"`)
       .replace(/src="content-render\.js"/g, `src="content-render.js?v=${contentRenderVersion}"`)
       .replace(/src="content\/site-content\.js"/g, `src="content/site-content.js?v=${contentJsVersion}"`)
@@ -222,7 +233,7 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
     await writeFile(join(publishRoot, entry.name), preview ? ready.replace(/<head>/i, '<head><meta name="robots" content="noindex,nofollow">') : withMeasurement(ready), 'utf8');
   }
 }
-for (const name of ['site.js', 'content-render.js', 'article.js', 'start-here.js', 'contact.js']) await copyFile(join(root, name), join(publishRoot, name));
+for (const name of ['site.js', 'content-render.js', 'article.js', 'start-here.js', 'contact.js', 'ari.js']) await copyFile(join(root, name), join(publishRoot, name));
 await copyFile(join(root, 'content', 'site-content.js'), join(publishRoot, 'content', 'site-content.js'));
 await cp(join(root, 'assets'), join(publishRoot, 'assets'), { recursive: true });
 for (const entry of await readdir(publishRoot, { withFileTypes: true })) {
@@ -231,11 +242,33 @@ for (const entry of await readdir(publishRoot, { withFileTypes: true })) {
   await mkdir(cleanDirectory);
   await copyFile(join(publishRoot, entry.name), join(cleanDirectory, 'index.html'));
 }
-const publicPages = ['index.html', 'start-here.html', 'about.html', 'biography.html', 'leadership.html', 'reading.html', 'resources.html', 'framework.html', 'build.html', 'project-chedvi.html', 'research.html', 'writing.html', 'speaking.html', 'work-with-me.html', 'training.html', 'contact.html', ...expected.keys()];
+const ariTermUrl = term => `${publicBase}ari/${ariSlug(term.name)}/`;
+for (const term of ariTerms) {
+  const slug = ariSlug(term.name);
+  const termUrl = ariTermUrl(term);
+  const keywords = ariSlug(term.name).split('-').filter(word => word.length > 2 && !['artificial','intelligence','model','learning'].includes(word));
+  const related = ariTerms.filter(other => other.category === term.category && other.name !== term.name)
+    .sort((a,b) => {
+      const rank = item => keywords.reduce((score, word) => score + (ariSlug(item.name).split('-').includes(word) ? 1 : 0), 0);
+      return rank(b) - rank(a) || a.name.localeCompare(b.name);
+    }).slice(0, 4);
+  const description = `${term.name} explained in plain English, technical language, and for leaders. Explore Ari's free AI dictionary from Ojobo Agbo Eje.`;
+  const schema = { '@context':'https://schema.org', '@type':'DefinedTerm', name:term.name, description:term.plain, inDefinedTermSet:`${publicBase}ari/`, url:termUrl };
+  const definitions = JSON.stringify({ plain:term.plain, technical:term.technical, leadership:term.leadership }).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
+  const main = `<section class="ari-term-hero"><div class="container"><nav class="ari-crumb" aria-label="Breadcrumb"><a href="${sitePath}resources/">Resources</a> / <a href="${sitePath}ari/">Ari dictionary</a> / ${esc(term.name)}</nav><span class="eyebrow">${esc(term.category)} · Ari dictionary</span><h1>${esc(term.name)}</h1><p>One concept, three ways to understand it. Choose the explanation that helps you use this idea.</p></div></section><div class="container ari-term-main"><article><div class="ari-lens-controls" id="ari-lens-controls" role="tablist" aria-label="Explanation lens"><button type="button" role="tab" aria-selected="true" data-lens="plain">Plain English</button><button type="button" role="tab" aria-selected="false" data-lens="technical">Technical</button><button type="button" role="tab" aria-selected="false" data-lens="leadership">Leadership</button></div><section class="ari-definition" aria-live="polite"><h2 id="ari-definition-title">Plain English</h2><p id="ari-definition-body">${esc(term.plain)}</p></section><section class="ari-related"><h2>Keep exploring</h2><div class="ari-related-list">${related.map(other => `<a href="${sitePath}ari/${ariSlug(other.name)}/">${esc(other.name)}</a>`).join('')}</div></section></article><aside class="ari-term-aside"><h2>About this term</h2><p>Part of ${esc(term.category)} in Ari's 471-term AI dictionary.</p><a href="${sitePath}ari/?subject=${encodeURIComponent(term.category)}">Browse this subject</a><a href="${sitePath}ari/">Search all terms</a><button class="ari-copy" id="ari-copy" type="button">Copy link</button><p class="ari-copy-status" id="ari-copy-status" role="status"></p></aside></div><section class="ari-outro"><div class="container"><span class="eyebrow">From language to action</span><h2>What could this make possible in your work?</h2><p>A clearer concept can help you ask a better question and choose the right next step.</p><div><a class="button" href="${sitePath}start-here/">Find your AI starting point</a><a class="ari-outro-secondary" href="${sitePath}ari/">Back to Ari</a></div></div></section>`;
+  let page = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${sitePath}"><meta name="description" content="${esc(description)}"><title>${esc(term.name)} · Ari AI dictionary — Ojobo Agbo Eje</title><link rel="canonical" href="${termUrl}"><meta property="og:type" content="article"><meta property="og:title" content="${esc(term.name)} · Ari AI dictionary"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${termUrl}"><meta property="og:image" content="${publicBase}${identityImagePath}"><link rel="stylesheet" href="site.css?v=${cssVersion}"><link rel="stylesheet" href="ari.css?v=${cssVersion}"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script><script id="ari-definitions" type="application/json">${definitions}</script><script src="site.js?v=${siteJsVersion}" defer></script><script src="ari.js?v=${siteJsVersion}" defer></script></head><body id="top" data-page="ari"><header class="site-header" data-header></header><main>${main}</main><footer class="footer-main" data-footer></footer></body></html>`;
+  if (siteSettingsScript) page = page.replace(/<script src="site\.js\?v=/, `${siteSettingsScript}<script src="site.js?v=`);
+  page = withIdentityIcon(page);
+  if (preview) page = page.replace(/<head>/i, '<head><meta name="robots" content="noindex,nofollow">'); else page = withMeasurement(page);
+  const directory = join(publishRoot, 'ari', slug);
+  await mkdir(directory, { recursive:true });
+  await writeFile(join(directory, 'index.html'), page, 'utf8');
+}
+const publicPages = ['index.html', 'start-here.html', 'about.html', 'biography.html', 'leadership.html', 'reading.html', 'resources.html', 'ari.html', 'framework.html', 'build.html', 'project-chedvi.html', 'research.html', 'writing.html', 'speaking.html', 'work-with-me.html', 'training.html', 'contact.html', ...expected.keys()];
 if (preview) {
   await writeFile(join(publishRoot, 'robots.txt'), 'User-agent: *\nDisallow: /\n', 'utf8');
 } else {
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...new Set(publicPages)].map(name => `  <url><loc>${cleanPath(name)}</loc></url>`).join('\n')}\n</urlset>\n`;
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...new Set(publicPages)].map(name => `  <url><loc>${cleanPath(name)}</loc></url>`).concat(ariTerms.map(term => `  <url><loc>${ariTermUrl(term)}</loc></url>`)).join('\n')}\n</urlset>\n`;
   await writeFile(join(publishRoot, 'sitemap.xml'), sitemap, 'utf8');
   await writeFile(join(publishRoot, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://ojoboagboeje.com/sitemap.xml\n', 'utf8');
 }
