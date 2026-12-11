@@ -122,7 +122,20 @@ function calculate(values) {
   const overall = Math.round(values.reduce((sum, value) => sum + value, 0) / 60 * 100);
   const stage = parts[Math.min(4, Math.floor(overall / 20))];
   const focus = [...parts].sort((a, b) => scores[a.id] - scores[b.id])[0];
-  return { scores, overall, stage, focus };
+  const frameworkStages = [
+    { number: 1, name: 'Define value', detail: 'Clarify the outcome and current work before choosing AI.' },
+    { number: 2, name: 'Find opportunities', detail: 'Prioritize a use case with clear value and an owner.' },
+    { number: 3, name: 'Design the approach', detail: 'Choose the skills, tools, data, ownership, and safeguards needed.' },
+    { number: 4, name: 'Test in real work', detail: 'Try the use case with real users and compare it with a baseline.' },
+    { number: 5, name: 'Implement and enable', detail: 'Make the workflow repeatable and equip the people using it.' },
+    { number: 6, name: 'Measure and improve', detail: 'Track results, refine the process, and decide what to expand.' }
+  ];
+  const next = values[1] < 2 || values[2] < 2 ? 0
+    : values[6] < 3 ? 1
+    : values[3] < 3 || values[5] < 3 ? 2
+    : values[7] < 3 || values[8] < 3 ? 3
+    : values[9] < 3 || values[11] < 3 ? 4 : 5;
+  return { scores, overall, stage, focus, frameworkStage: frameworkStages[next] };
 }
 
 function renderQuestion() {
@@ -144,6 +157,7 @@ function renderScores() {
   guide.innerHTML = `<div class="guide-result"><span class="eyebrow">Your self-assessment snapshot</span><h3 tabindex="-1" data-guide-heading>${assessment.overall}% overall · ${escapeHTML(assessment.stage.name)}</h3>
     <p class="guide-result-lead">${escapeHTML(assessment.stage.description)}</p><p>${escapeHTML(state.route.label)} · Goal: ${escapeHTML(state.goal.label)}</p><p>Each part uses three equally weighted questions scored from 0 to 4. These percentages summarize your own answers; they are a starting point for a conversation, not a validated diagnosis or a comparison with others.</p>
     <div class="readiness-scores">${scoreRows(assessment)}</div>
+    <div class="framework-next"><span class="kicker">A suggested next step</span><p><strong>${escapeHTML(assessment.frameworkStage.name)}:</strong> ${escapeHTML(assessment.frameworkStage.detail)}</p><a href="framework.html#phase-${assessment.frameworkStage.number}">Explore this stage of the transformation framework</a></div>
     <div class="readiness-gate"><h4>Get your one-page action report</h4><p>Enter your details to open a tailored report here. It includes your five scores, a first priority, and a 30/60/90-day action path. It is not automatically emailed.</p>
       <form data-report-form novalidate>
         <div class="contact-field-row"><div class="contact-field"><label for="report-name">Your name *</label><input id="report-name" name="name" autocomplete="name" required></div><div class="contact-field"><label for="report-email">Email address *</label><input id="report-email" name="email" type="email" autocomplete="email" required></div></div>
@@ -162,6 +176,7 @@ function reportMarkup(result, name, route = state.route, goal = state.goal) {
     <p><strong>Your goal:</strong> ${escapeHTML(goal.label)}. ${escapeHTML(result.stage.description)} This is a directional self-assessment, not a validated readiness certification.</p>
     <h2>Your five-part profile</h2><div class="ai-report-scores">${scoreRows(result)}</div>
     <h2>Where to focus first</h2><p><strong>${escapeHTML(weak.name)}:</strong> ${escapeHTML(route.priority)} ${escapeHTML(weak.action)}</p><p>For your goal, watch ${escapeHTML(goal.focus)}. Record a baseline before changing the work.</p>
+    <p class="ai-report-framework"><strong>Suggested framework step ${result.frameworkStage.number}: ${escapeHTML(result.frameworkStage.name)}.</strong> ${escapeHTML(result.frameworkStage.detail)} <a href="https://ojoboagboeje.com/framework/#phase-${result.frameworkStage.number}">Explore this stage online.</a></p>
     <div class="ai-report-plan"><div><strong>First 30 days</strong><p>${escapeHTML(route.plan[0])}</p></div><div><strong>By 60 days</strong><p>${escapeHTML(route.plan[1])}</p></div><div><strong>By 90 days</strong><p>${escapeHTML(route.plan[2])}</p></div></div>
     <div class="ai-report-footer"><p>Want to turn this snapshot into a practical plan? <strong>ojoboagboeje.com/contact/</strong></p><span>© ${new Date().getFullYear()} Ojobo Agbo Eje</span></div></article>`;
 }
@@ -214,6 +229,7 @@ if (guide) {
     data.set('primary_goal', state.goal.label);
     data.set('overall_readiness_percent', String(assessment.overall));
     data.set('current_stage', assessment.stage.name);
+    data.set('suggested_framework_stage', `${assessment.frameworkStage.number}. ${assessment.frameworkStage.name}`);
     for (const part of parts) data.set(`${part.id}_percent`, String(assessment.scores[part.id]));
     data.set('answers_15', questions.map((question, index) => `${index + 1}. ${question.title} — ${state.answers[index]}/4: ${optionsFor(state.route, index)[state.answers[index]]}`).join('\n'));
     button.disabled = true; button.textContent = 'Preparing report…'; status.textContent = 'Submitting your answers…';

@@ -78,6 +78,27 @@ test('homepage latest writing shows exactly three article cards', async () => {
   }
 });
 
+test('transformation journey has six consistent stages and assessment links to the next one', async () => {
+  const home = await read('dist/index.html');
+  const framework = await read('dist/framework/index.html');
+  const journey = home.split('class="section container transformation-path"')[1].split('</ol>')[0];
+  assert.equal((journey.match(/<li>/g) || []).length, 6);
+  for (const [index, name] of ['Define value', 'Find opportunities', 'Design the approach', 'Test in real work', 'Implement and enable', 'Measure and improve'].entries()) {
+    assert.ok(journey.includes(name), name);
+    assert.match(framework, new RegExp(`id="phase-${index + 1}"`));
+    assert.ok(framework.includes(name), name);
+  }
+  const sandbox = { document: { querySelector: () => null }, window: { siteSettings: {} } };
+  runInNewContext(`${await read('start-here.js')}\nquestions = routes[0].prompts.map((title, index) => ({ part: parts[Math.floor(index / 3)].id, title })); globalThis.check = calculate;`, sandbox);
+  assert.equal(sandbox.check(Array(15).fill(0)).frameworkStage.number, 1);
+  assert.equal(sandbox.check(Array(15).fill(4)).frameworkStage.number, 6);
+  const needsPilot = Array(15).fill(4); needsPilot[7] = 1;
+  assert.equal(sandbox.check(needsPilot).frameworkStage.number, 4);
+  const script = await read('start-here.js');
+  assert.match(script, /framework\.html#phase-\$\{assessment\.frameworkStage\.number\}/);
+  assert.match(script, /ojoboagboeje\.com\/framework\/#phase-\$\{result\.frameworkStage\.number\}/);
+});
+
 test('homepage organization strip shows logos and names immediately before work with me', async () => {
   const html = await read('dist/index.html');
   const strip = html.split('class="home-connections"')[1].split('class="section container home-offers"')[0];
