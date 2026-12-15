@@ -76,22 +76,132 @@ const answerScale = [
   ['No improvement cycle', 'Occasional tweaks', 'Feedback collected', 'Changes based on evidence', 'Improvement measured and sustained'],
   ['No expansion considered', 'Ideas for expansion', 'One opportunity explored', 'Expansion tested in practice', 'Expansion producing measurable value']
 ];
-const routeAnswerOverrides = {
-  solo: {
-    2: ['No result described', 'A vague idea of success', 'A useful result described', 'A measurable result defined', 'Result tracked and refined'],
-    10: ['No review habit', 'I review occasionally', 'I check important output', 'I have a review and correction routine', 'I refine the routine using errors and feedback'],
-    11: ['No AI skill practice', 'Interested but not practicing', 'Learning a few useful skills', 'Practicing the skills in real work', 'Skills refreshed as the work changes']
-  },
-  enterprise: {
-    4: ['No roles or skills defined', 'Skills discussed broadly', 'Some roles mapped', 'Role-based AI skills defined', 'Skills measured and refreshed across units'],
-    14: ['No reuse planned', 'Potential uses identified', 'One reusable capability explored', 'Capability tested across units', 'Reuse creating measurable value']
-  }
+// Each route has evidence suited to its scale. Levels 0–1 name the absence or early intent;
+// levels 2–4 describe what someone can point to in their actual work.
+const routeAnswerDetails = {
+  solo: [
+    ['Listed my recurring time drains', 'Chose one task worth improving', 'Measured time saved or value gained'],
+    ['Named a client or personal outcome', 'Defined a measurable outcome', 'Reviewed that outcome using real results'],
+    ['Described a useful result', 'Set a clear success measure', 'Tracked and refined the result'],
+    ['Tried a tool for a real task', 'Chose a tool that fits my work and data', 'Reviewed the tool against alternatives'],
+    ['Added context to some prompts', 'Use repeatable instructions and checks', 'Refine instructions using my results'],
+    ['Check important outputs', 'Use a privacy and accuracy routine', 'Improve that routine after errors'],
+    ['Selected one recurring task', 'Checked its value, effort, and risk', 'Revisit priorities using evidence'],
+    ['Tested a real deliverable once', 'Tested with actual client or work needs', 'Repeated the test and refined it'],
+    ['Compared one result with old work', 'Compared time and quality with a baseline', 'Track the comparison over time'],
+    ['Use AI in some repeat work', 'Follow a documented personal routine', 'Monitor and improve that routine'],
+    ['Review outputs before sharing', 'Use a clear edit or reject rule', 'Refine review using feedback'],
+    ['Practice a few relevant skills', 'Use those skills consistently in work', 'Refresh skills as tasks change'],
+    ['Noticed time, quality, or income gains', 'Track gains and costs for a task', 'Review net value regularly'],
+    ['Collect client or personal feedback', 'Change my routine based on evidence', 'Measure the improvement over time'],
+    ['Explored a capacity or offer idea', 'Tested an offer or additional capacity', 'Measured new clients, capacity, or income']
+  ],
+  small: [
+    ['Listed the team’s recurring bottlenecks', 'Prioritized one bottleneck with an owner', 'Measured its time or customer impact'],
+    ['Named a customer or revenue goal', 'Set a target and current baseline', 'Review the outcome against results'],
+    ['Discussed the problem with the team', 'Agreed on one problem and owner', 'Review agreement as the work changes'],
+    ['Tried a tool on a team task', 'Approved a tool for the task and data', 'Review tool fit with staff feedback'],
+    ['Shared useful task instructions', 'Use common instructions in the workflow', 'Improve them from team results'],
+    ['Check some customer-facing outputs', 'Use shared data and accuracy checks', 'Review checks after mistakes'],
+    ['Selected a team workflow to test', 'Assigned an owner and assessed risk', 'Revisit pilot priorities using evidence'],
+    ['Staff tried real cases', 'Pilot includes the people doing the work', 'Pilot results are repeated and refined'],
+    ['Compared one case with old work', 'Compare time, quality, or cost to baseline', 'Track those measures over time'],
+    ['One person repeats an AI task', 'Team follows a documented workflow', 'Workflow is monitored and improved'],
+    ['Some handoffs or reviews are clear', 'Owner, review, and exceptions are defined', 'Team improves oversight using incidents'],
+    ['Some staff practice useful tools', 'Relevant staff trained for the workflow', 'Skills refreshed from observed needs'],
+    ['Noticed a service or capacity gain', 'Track gain and operating cost', 'Review net value for the team'],
+    ['Collected team or customer feedback', 'Changed the process using feedback', 'Measured whether the change helped'],
+    ['Explored a new offer or capacity', 'Tested an expansion with customers', 'Measured demand or revenue gained']
+  ],
+  growing: [
+    ['Listed handoff friction across teams', 'Selected one shared process to improve', 'Measured delay or rework across teams'],
+    ['Named a cross-team business outcome', 'Set a target and common baseline', 'Reviewed results with affected teams'],
+    ['Discussed the problem across teams', 'Agreed on an owner and result', 'Revisited ownership with evidence'],
+    ['Some roles tried suitable tools', 'Approved tools for each relevant role', 'Reviewed tool fit across teams'],
+    ['Teams shared useful task practices', 'Used a common method across handoffs', 'Refined that method from results'],
+    ['Some teams check data and output', 'Shared privacy and quality checks', 'Reviewed checks across teams'],
+    ['Selected a cross-team use case', 'Ranked value, feasibility, and risk', 'Reprioritized the use case portfolio'],
+    ['Frontline staff tested real cases', 'Pilot involved all affected teams', 'Repeated pilot and refined handoffs'],
+    ['Compared a pilot with old work', 'Used one cross-team baseline', 'Tracked quality, time, cost, or revenue'],
+    ['Some people repeat the AI step', 'More than one team uses the process', 'Process is monitored across teams'],
+    ['Some handoff owners are known', 'Review and escalation are documented', 'Oversight improved from incidents'],
+    ['Managers or staff practiced skills', 'Role-specific training supported rollout', 'Skill needs reviewed after adoption'],
+    ['Noticed gains in one team', 'Tracked value and cost across teams', 'Reviewed net return with leaders'],
+    ['Collected user or customer feedback', 'Changed cross-team steps using evidence', 'Measured whether changes held'],
+    ['Explored expansion to another team', 'Tested capacity or offer expansion', 'Scaled where value was demonstrated']
+  ],
+  mid: [
+    ['Mapped some high-friction workflows', 'Prioritized a workflow with an owner', 'Measured cost, service, or growth impact'],
+    ['Named an outcome with leaders', 'Agreed on target and baseline', 'Reviewed outcomes against operations'],
+    ['Identified a sponsor or process owner', 'Sponsor and owner agreed on accountability', 'Reviewed ownership against results'],
+    ['Teams tried tools on relevant tasks', 'Approved tools for data and workflows', 'Reviewed fit and usage by team'],
+    ['Staff practiced prompts and checks', 'Role-specific methods used in work', 'Methods refined using observed quality'],
+    ['Some privacy or accuracy checks exist', 'Clear security and review expectations', 'Checks audited and improved'],
+    ['Listed potential use cases', 'Ranked value, feasibility, and risk', 'Reprioritized portfolio with evidence'],
+    ['Users tested operational cases', 'Pilot used real work and intended users', 'Pilot repeated with constraints resolved'],
+    ['Compared some pilot results', 'Used a pre-AI operational baseline', 'Tracked pilot measures over time'],
+    ['One team repeats a successful use', 'Workflow integrated into team processes', 'Integration monitored and improved'],
+    ['Some owners and reviewers assigned', 'Ownership and escalation documented', 'Oversight reviewed across teams'],
+    ['Some managers or staff trained', 'Training tied to each role and rollout', 'Training updated from adoption data'],
+    ['Estimated value and costs', 'Tracked realized gains and change costs', 'Net return reviewed by leaders'],
+    ['Collected adoption or outcome data', 'Changed processes using that evidence', 'Measured sustained improvements'],
+    ['Identified other units or offerings', 'Tested the pattern in another unit', 'Scaled only where results held']
+  ],
+  large: [
+    ['Mapped opportunities in some functions', 'Prioritized a cross-functional workflow', 'Measured impact across affected units'],
+    ['Named strategic or operating outcomes', 'Set targets and baselines across functions', 'Reviewed outcomes against priorities'],
+    ['Some sponsors or owners identified', 'Accountability agreed across functions', 'Ownership reviewed with performance'],
+    ['Teams tried role-relevant tools', 'Approved tools for roles and systems', 'Tool fit monitored across functions'],
+    ['Shared some AI work practices', 'Common skills applied in affected roles', 'Skills refined with quality evidence'],
+    ['Some units apply data checks', 'Shared privacy, security, and quality rules', 'Controls monitored and improved'],
+    ['Collected use cases across units', 'Ranked value, feasibility, and risk', 'Portfolio rebalanced with evidence'],
+    ['Pilots involved some real users', 'Pilots involved users and system owners', 'Pilot findings repeated across units'],
+    ['Compared pilots with old processes', 'Used cost, quality, risk, and service baselines', 'Measures reviewed across pilots'],
+    ['Some proven uses run in operations', 'Solutions integrated into processes and systems', 'Performance monitored across units'],
+    ['Some oversight roles are known', 'Decision rights and escalation documented', 'Oversight tested and improved'],
+    ['Some roles received AI training', 'Training linked to rollout and adoption', 'Skills refreshed using adoption evidence'],
+    ['Tracked some gains or costs', 'Tracked net value and operating cost', 'Leaders reviewed return across functions'],
+    ['Collected implementation feedback', 'Changed solutions using performance data', 'Measured sustained improvement'],
+    ['Explored a second function', 'Tested scaling with clear ownership', 'Scaled without losing quality or value']
+  ],
+  enterprise: [
+    ['Mapped opportunities in some units', 'Shared priorities agreed across major units', 'Enterprise impact reviewed with evidence'],
+    ['Linked some ideas to priorities', 'Set financial or mission outcomes and baselines', 'Portfolio outcomes reviewed over time'],
+    ['Some executive sponsors identified', 'Sponsors and owners accountable by unit', 'Accountability reviewed at portfolio level'],
+    ['Units know some approved tools', 'Tools and use limits defined by role', 'Platform use monitored across units'],
+    ['Mapped skills for some roles', 'Role-based AI skills defined at scale', 'Skills measured and refreshed across units'],
+    ['Some standards applied by units', 'Governance and security standards shared', 'Controls monitored and improved centrally'],
+    ['Collected an enterprise use-case list', 'Portfolio ranked by impact, feasibility, and risk', 'Portfolio rebalanced with results'],
+    ['Pilots used real users in one unit', 'Pilots involved data and integration owners', 'Findings repeated across units'],
+    ['Some pilots have baselines', 'Common evaluation measures used', 'Pilots compared across the portfolio'],
+    ['Some AI uses operate in units', 'Uses integrated into managed systems', 'Integration monitored at scale'],
+    ['Some decision rights are named', 'Oversight and escalation consistent across units', 'Governance improved from incidents'],
+    ['Some staff trained by role', 'Change and training linked to rollout', 'Adoption data informs skill refresh'],
+    ['Estimated some portfolio value', 'Tracked return, risk, and adoption', 'Net value reviewed across the portfolio'],
+    ['Monitoring started in some units', 'Feedback improves implementations', 'Improvement measured across units'],
+    ['One reusable capability explored', 'Capability tested across units', 'Reuse creating measurable value']
+  ]
 };
 function optionsFor(route, index) {
-  return routeAnswerOverrides[route.id]?.[index] || answerScale[index];
+  return [answerScale[index][0], answerScale[index][1], ...routeAnswerDetails[route.id][index]];
 }
 const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
-const state = { index: 0, answers: [], route: null, goal: null, submitted: false };
+const focusPlans = {
+  awareness: ['Map the current work and name one outcome worth improving.', 'Compare possible uses against that outcome.', 'Choose one contained use case to test.'],
+  understanding: ['Choose a suitable tool and skills for one real task.', 'Practice with real examples, context, and output checks.', 'Document a repeatable method that is safe to test.'],
+  evaluation: ['Set a pilot owner, baseline, users, and success measure.', 'Test a bounded pilot in real work and record results.', 'Use evidence to improve, stop, or implement the approach.'],
+  adoption: ['Map handoffs, human review, and ownership of the workflow.', 'Train affected people and make the process repeatable.', 'Measure usage and outcomes, then fix weak steps.'],
+  optimization: ['Review net value and remaining bottlenecks.', 'Redesign one process and test additional capacity.', 'Scale proven patterns and explore further opportunities.']
+};
+const audienceFocus = {
+  solo: ['Name the recurring task that limits your time or client value.', 'Practice with one tool on your own real deliverables.', 'Compare one deliverable with the way you previously made it.', 'Write down when you use AI and when you personally review its output.', 'Track whether the routine improves your capacity, offer, or income.'],
+  small: ['Ask the team which bottleneck most affects customers or delivery.', 'Agree on a tool, shared instructions, and customer data checks.', 'Let the people doing the work pilot one owned workflow.', 'Define handoffs and train everyone involved in the new routine.', 'Compare team gains with tool and change costs before expanding.'],
+  growing: ['Map a slow handoff between teams and name its owner.', 'Set shared tool and quality practices across the affected roles.', 'Pilot the same use case with frontline users from both sides of the handoff.', 'Document ownership, review, and escalation across teams.', 'Use cross-team results to choose where capacity or offers should expand.'],
+  mid: ['Align a sponsor and process owner around one operational outcome.', 'Equip affected roles with approved tools, skills, and data rules.', 'Rank a use case by value, feasibility, and risk before piloting it.', 'Integrate a successful pilot into a managed process and train its users.', 'Review net value and adoption before taking the pattern to another unit.'],
+  large: ['Choose a cross-functional workflow with a sponsor and measurable outcome.', 'Set tool, data, and quality practices for each affected function.', 'Pilot with users, system owners, and a common operational baseline.', 'Define decision rights and role-specific training across functions.', 'Compare net return and adoption before a wider rollout.'],
+  enterprise: ['Connect one enterprise opportunity to a financial or mission outcome.', 'Agree on role-based tools, skills, and governance across units.', 'Pilot with users, data owners, and integration constraints in view.', 'Set consistent oversight and change ownership before scaling.', 'Review portfolio value, risk, and reuse across business units.']
+};
+const state = { index: 0, answers: [], route: null, goal: null, submitted: false, reviewing: false };
 const endpoint = String(window.siteSettings?.contactFormEndpoint || '').trim();
 const validEndpoint = /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint);
 let assessment = null;
@@ -109,6 +219,7 @@ function beginAssessment(route, goal) {
   questions = route.prompts.map((title, index) => ({ part: parts[Math.floor(index / 3)].id, title }));
   state.index = 0;
   state.answers = Array(15).fill(null);
+  state.reviewing = false;
   assessment = null;
   renderQuestion();
 }
@@ -120,8 +231,11 @@ function calculate(values) {
     return [part.id, Math.round(indices.reduce((sum, index) => sum + values[index], 0) / 12 * 100)];
   }));
   const overall = Math.round(values.reduce((sum, value) => sum + value, 0) / 60 * 100);
-  const stage = parts[Math.min(4, Math.floor(overall / 20))];
-  const focus = [...parts].sort((a, b) => scores[a.id] - scores[b.id])[0];
+  // Progress is sequential: a high average cannot conceal a missing foundation.
+  const focusIndex = parts.findIndex((part, partIndex) => values.slice(partIndex * 3, partIndex * 3 + 3).some(value => value < 3));
+  const stageIndex = focusIndex < 0 ? parts.length - 1 : focusIndex;
+  const stage = parts[stageIndex];
+  const focus = stage;
   const frameworkStages = [
     { number: 1, name: 'Define value', detail: 'Clarify the outcome and current work before choosing AI.' },
     { number: 2, name: 'Find opportunities', detail: 'Prioritize a use case with clear value and an owner.' },
@@ -130,22 +244,24 @@ function calculate(values) {
     { number: 5, name: 'Implement and enable', detail: 'Make the workflow repeatable and equip the people using it.' },
     { number: 6, name: 'Measure and improve', detail: 'Track results, refine the process, and decide what to expand.' }
   ];
-  const next = values[1] < 2 || values[2] < 2 ? 0
-    : values[6] < 3 ? 1
-    : values[3] < 3 || values[5] < 3 ? 2
-    : values[7] < 3 || values[8] < 3 ? 3
-    : values[9] < 3 || values[11] < 3 ? 4 : 5;
+  const next = stageIndex === 0 ? (values[1] < 2 || values[2] < 2 ? 0 : 1) : stageIndex === 1 ? 2 : stageIndex === 2 ? 3 : stageIndex === 3 ? 4 : 5;
   return { scores, overall, stage, focus, frameworkStage: frameworkStages[next] };
 }
 
 function renderQuestion() {
   const question = questions[state.index];
   const value = state.answers[state.index];
-  guide.innerHTML = `<div class="guide-progress"><span>${escapeHTML(state.route.band)} · Question ${state.index + 1} of 15 · ${escapeHTML(parts.find(part => part.id === question.part).name)}</span><div aria-hidden="true">${questions.map((_, index) => `<i class="${index <= state.index ? 'active' : ''}"></i>`).join('')}</div></div>
+  guide.innerHTML = `<div class="guide-progress"><span>${escapeHTML(state.route.band)} · Question ${state.index + 1} of 15 · ${escapeHTML(parts.find(part => part.id === question.part).name)}</span><div role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="15" aria-valuenow="${state.answers.filter(answer => answer !== null).length}">${questions.map((_, index) => `<i aria-hidden="true" class="${state.answers[index] !== null ? 'active' : ''}"></i>`).join('')}</div></div>
     <h3 tabindex="-1" data-guide-heading>${escapeHTML(question.title)}</h3>
     <div class="guide-options guide-options-five" role="group" aria-label="${escapeHTML(question.title)}">${optionsFor(state.route, state.index).map((label, score) => `<button type="button" data-answer="${score}" aria-pressed="${value === score}"><strong>${score}</strong><span>${escapeHTML(label)}</span></button>`).join('')}</div>
-    <div class="guide-controls"><button type="button" class="guide-back" data-back>${state.index ? 'Previous question' : 'Change my path'}</button><button type="button" class="button" data-next ${value === null ? 'disabled' : ''}>${state.index === questions.length - 1 ? 'See my results' : 'Next question'}</button></div>`;
-  guide.querySelector('[data-guide-heading]')?.focus({ preventScroll: true });
+    <div class="guide-controls"><button type="button" class="guide-back" data-back>${state.reviewing ? 'Back to review' : state.index ? 'Previous question' : 'Change my path'}</button><button type="button" class="button" data-next ${value === null ? 'disabled' : ''}>${state.reviewing ? 'Save answer' : state.index === questions.length - 1 ? 'Review my answers' : 'Next question'}</button></div>`;
+  guide.querySelector('[data-guide-heading]')?.focus();
+}
+
+function renderReview() {
+  state.reviewing = false;
+  guide.innerHTML = `<div class="guide-review"><span class="eyebrow">Before your results</span><h3 tabindex="-1" data-guide-heading>Review your 15 answers</h3><p>Check what best describes your work today. You can edit any answer before seeing your five-part profile.</p>${parts.map((part, partIndex) => `<section><h4>${escapeHTML(part.name)}</h4>${questions.slice(partIndex * 3, partIndex * 3 + 3).map((question, offset) => { const index = partIndex * 3 + offset; return `<div class="guide-review-row"><div><strong>${index + 1}. ${escapeHTML(question.title)}</strong><span>${escapeHTML(optionsFor(state.route, index)[state.answers[index]])}</span></div><button type="button" data-edit-index="${index}" aria-label="Edit question ${index + 1}">Edit</button></div>`; }).join('')}</section>`).join('')}<div class="guide-controls"><button type="button" class="guide-back" data-edit-index="14">Previous question</button><button type="button" class="button" data-see-results>See my results</button></div></div>`;
+  guide.querySelector('[data-guide-heading]')?.focus();
 }
 
 function scoreRows(result) {
@@ -154,8 +270,8 @@ function scoreRows(result) {
 
 function renderScores() {
   assessment = calculate(state.answers);
-  guide.innerHTML = `<div class="guide-result"><span class="eyebrow">Your self-assessment snapshot</span><h3 tabindex="-1" data-guide-heading>${assessment.overall}% overall · ${escapeHTML(assessment.stage.name)}</h3>
-    <p class="guide-result-lead">${escapeHTML(assessment.stage.description)}</p><p>${escapeHTML(state.route.label)} · Goal: ${escapeHTML(state.goal.label)}</p><p>Each part uses three equally weighted questions scored from 0 to 4. These percentages summarize your own answers; they are a starting point for a conversation, not a validated diagnosis or a comparison with others.</p>
+  guide.innerHTML = `<div class="guide-result"><span class="eyebrow">Your self-assessment snapshot</span><h3 tabindex="-1" data-guide-heading>${assessment.overall}% self-rated overall</h3>
+    <p class="guide-result-lead">Next focus: <strong>${escapeHTML(assessment.focus.name)}</strong>. ${escapeHTML(assessment.focus.action)}</p><p>${escapeHTML(state.route.label)} · Goal: ${escapeHTML(state.goal.label)}</p><p>Each percentage summarizes three answers. Your next focus is the first area with an answer below consistent practice (3 of 4). This is a directional guide, not a validated diagnosis or comparison with others.</p>
     <div class="readiness-scores">${scoreRows(assessment)}</div>
     <div class="framework-next"><span class="kicker">A suggested next step</span><p><strong>${escapeHTML(assessment.frameworkStage.name)}:</strong> ${escapeHTML(assessment.frameworkStage.detail)}</p><a href="framework.html#phase-${assessment.frameworkStage.number}">Explore this stage of the transformation framework</a></div>
     <div class="readiness-gate"><h4>Get your one-page action report</h4><p>Enter your details to open a tailored report here. It includes your five scores, a first priority, and a 30/60/90-day action path. It is not automatically emailed.</p>
@@ -165,19 +281,25 @@ function renderScores() {
         <div class="contact-field"><label class="report-consent"><input type="checkbox" name="consent" required> I agree to share my name, email, and assessment results with Ojobo through Formspree so he can provide and discuss my report.</label></div>
         <p class="report-privacy">Your answers are submitted only when you request the report. Do not include sensitive or confidential information.</p>
         <button class="button" type="submit" ${validEndpoint ? '' : 'disabled'} data-report-submit>Open my report</button><p role="status" data-report-status>${validEndpoint ? '' : 'The report form is temporarily unavailable. You can contact Ojobo directly.'}</p>
-      </form></div><div class="guide-result-actions"><a class="arrow-link" href="contact.html#choose-a-conversation">Discuss this with Ojobo</a><button type="button" class="guide-back" data-reset>Start again</button></div></div>`;
-  guide.querySelector('[data-guide-heading]')?.focus({ preventScroll: true });
+      </form></div><div class="guide-result-actions"><button type="button" class="guide-back" data-review>Review my answers</button><a class="arrow-link" href="contact.html#choose-a-conversation">Discuss this with Ojobo</a><button type="button" class="guide-back" data-reset>Start again</button></div></div>`;
+  guide.querySelector('[data-guide-heading]')?.focus();
+}
+
+function reportPlan(result, route, goal) {
+  const plan = focusPlans[result.focus.id];
+  return [`Set a baseline for ${goal.focus}. ${audienceFocus[route.id][parts.indexOf(result.focus)]}`, `${plan[1]} Compare ${goal.focus} with that baseline.`, `${plan[2]} Use the results to decide the next step.`];
 }
 
 function reportMarkup(result, name, route = state.route, goal = state.goal) {
   const weak = result.focus;
+  const plan = reportPlan(result, route, goal);
   return `<article class="ai-report"><div class="ai-report-head"><span>OJOBO AGBO EJE · AI STARTING POINT</span><h1>Your AI action report</h1><p>Prepared for ${escapeHTML(name)} · ${escapeHTML(route.label)} · ${new Date().toLocaleDateString()}</p></div>
-    <div class="ai-report-summary"><div><span>Overall self-assessment</span><strong>${result.overall}%</strong></div><div><span>Current stage</span><strong>${escapeHTML(result.stage.name)}</strong></div></div>
-    <p><strong>Your goal:</strong> ${escapeHTML(goal.label)}. ${escapeHTML(result.stage.description)} This is a directional self-assessment, not a validated readiness certification.</p>
+    <div class="ai-report-summary"><div><span>Overall self-assessment</span><strong>${result.overall}%</strong></div><div><span>Next focus</span><strong>${escapeHTML(result.focus.name)}</strong></div></div>
+    <p><strong>Your goal:</strong> ${escapeHTML(goal.label)}. Focus first on ${escapeHTML(result.focus.name.toLowerCase())}: ${escapeHTML(result.focus.action)} This is a directional self-assessment, not a validated readiness certification.</p>
     <h2>Your five-part profile</h2><div class="ai-report-scores">${scoreRows(result)}</div>
-    <h2>Where to focus first</h2><p><strong>${escapeHTML(weak.name)}:</strong> ${escapeHTML(route.priority)} ${escapeHTML(weak.action)}</p><p>For your goal, watch ${escapeHTML(goal.focus)}. Record a baseline before changing the work.</p>
+    <h2>Where to focus first</h2><p><strong>${escapeHTML(weak.name)}:</strong> ${escapeHTML(audienceFocus[route.id][parts.indexOf(weak)])}</p><p>For your goal, track ${escapeHTML(goal.focus)} against a baseline.</p>
     <p class="ai-report-framework"><strong>Suggested framework step ${result.frameworkStage.number}: ${escapeHTML(result.frameworkStage.name)}.</strong> ${escapeHTML(result.frameworkStage.detail)} <a href="https://ojoboagboeje.com/framework/#phase-${result.frameworkStage.number}">Explore this stage online.</a></p>
-    <div class="ai-report-plan"><div><strong>First 30 days</strong><p>${escapeHTML(route.plan[0])}</p></div><div><strong>By 60 days</strong><p>${escapeHTML(route.plan[1])}</p></div><div><strong>By 90 days</strong><p>${escapeHTML(route.plan[2])}</p></div></div>
+    <div class="ai-report-plan"><div><strong>First 30 days</strong><p>${escapeHTML(plan[0])}</p></div><div><strong>By 60 days</strong><p>${escapeHTML(plan[1])}</p></div><div><strong>By 90 days</strong><p>${escapeHTML(plan[2])}</p></div></div>
     <div class="ai-report-footer"><p>Want to turn this snapshot into a practical plan? <strong>ojoboagboeje.com/contact/</strong></p><span>© ${new Date().getFullYear()} Ojobo Agbo Eje</span></div></article>`;
 }
 
@@ -194,14 +316,29 @@ if (guide) {
   guide.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button || !guide.contains(button)) return;
-    if (button.hasAttribute('data-answer')) { state.answers[state.index] = Number(button.dataset.answer); renderQuestion(); }
+    if (button.hasAttribute('data-answer')) {
+      state.answers[state.index] = Number(button.dataset.answer);
+      for (const option of guide.querySelectorAll('[data-answer]')) option.setAttribute('aria-pressed', String(option === button));
+      guide.querySelector('[data-next]').disabled = false;
+      const progress = guide.querySelector('[role="progressbar"]');
+      progress.setAttribute('aria-valuenow', String(state.answers.filter(answer => answer !== null).length));
+      progress.querySelectorAll('i')[state.index].classList.add('active');
+    }
     else if (button.hasAttribute('data-next')) {
       if (state.answers[state.index] === null) return;
-      if (state.index < questions.length - 1) { state.index += 1; renderQuestion(); } else renderScores();
+      if (state.reviewing) renderReview();
+      else if (state.index < questions.length - 1) { state.index += 1; renderQuestion(); } else renderReview();
     } else if (button.hasAttribute('data-back')) {
-      if (state.index > 0) { state.index -= 1; renderQuestion(); } else renderIntro();
+      if (state.reviewing) renderReview();
+      else if (state.index > 0) { state.index -= 1; renderQuestion(); } else renderIntro();
+    } else if (button.hasAttribute('data-edit-index')) {
+      state.index = Number(button.dataset.editIndex); state.reviewing = true; renderQuestion();
+    } else if (button.hasAttribute('data-see-results')) {
+      renderScores();
+    } else if (button.hasAttribute('data-review')) {
+      renderReview();
     } else if (button.hasAttribute('data-reset')) {
-      state.index = 0; state.answers = []; state.route = null; state.goal = null; state.submitted = false; assessment = null;
+      state.index = 0; state.answers = []; state.route = null; state.goal = null; state.submitted = false; state.reviewing = false; assessment = null;
       document.querySelector('#ai-report-print')?.remove(); renderIntro(); guide.scrollIntoView({ block: 'start' });
     } else if (button.hasAttribute('data-print') && state.submitted) window.print();
   });
@@ -228,7 +365,7 @@ if (guide) {
     data.set('audience_size', state.route.band);
     data.set('primary_goal', state.goal.label);
     data.set('overall_readiness_percent', String(assessment.overall));
-    data.set('current_stage', assessment.stage.name);
+    data.set('next_focus', assessment.focus.name);
     data.set('suggested_framework_stage', `${assessment.frameworkStage.number}. ${assessment.frameworkStage.name}`);
     for (const part of parts) data.set(`${part.id}_percent`, String(assessment.scores[part.id]));
     data.set('answers_15', questions.map((question, index) => `${index + 1}. ${question.title} — ${state.answers[index]}/4: ${optionsFor(state.route, index)[state.answers[index]]}`).join('\n'));

@@ -261,12 +261,23 @@ test('each audience gets 15 distinct questions and a tailored report with consis
     assert.equal(new Set(answerSets.map(options => options.join('|'))).size, 15, route.id);
     assert.ok(answerSets.every(options => options.length === 5 && new Set(options).size === 5), route.id);
   }
-  assert.notEqual(optionsFor(routes[0], 2)[1], optionsFor(routes[1], 2)[1]);
-  assert.notEqual(optionsFor(routes[0], 4)[1], optionsFor(routes[5], 4)[1]);
+  for (let index = 0; index < 15; index++) {
+    assert.equal(new Set(routes.map(route => optionsFor(route, index).slice(2).join('|'))).size, routes.length, `Question ${index + 1} must describe different evidence by audience`);
+  }
   setQuestions(routes[0].prompts.map((title, index) => ({ part: ['awareness', 'understanding', 'evaluation', 'adoption', 'optimization'][Math.floor(index / 3)], title })));
   assert.equal(calculate(Array(15).fill(0)).overall, 0);
   assert.equal(calculate(Array(15).fill(2)).overall, 50);
   assert.equal(calculate(Array(15).fill(4)).overall, 100);
+  assert.equal(calculate(Array(15).fill(2)).focus.name, 'Awareness');
+  assert.equal(calculate(Array(15).fill(4)).focus.name, 'Optimization');
+  const lowPilot = Array(15).fill(4); lowPilot[7] = 1;
+  assert.equal(calculate(lowPilot).focus.name, 'Evaluation');
+  assert.equal(calculate(lowPilot).frameworkStage.number, 4);
+  const practicedOnly = [...Array(6).fill(3), ...Array(9).fill(1)];
+  assert.equal(calculate(practicedOnly).focus.name, 'Evaluation');
+  const operatingWell = [...Array(12).fill(3), ...Array(3).fill(2)];
+  assert.equal(calculate(operatingWell).focus.name, 'Optimization');
+  assert.equal(calculate(operatingWell).scores.optimization, 50);
   const mixed = calculate([...Array(3).fill(4), ...Array(12).fill(0)]);
   assert.equal(mixed.scores.awareness, 100);
   assert.equal(mixed.scores.understanding, 0);
@@ -280,6 +291,17 @@ test('each audience gets 15 distinct questions and a tailored report with consis
   assert.match(report, /By 90 days/);
   assert.match(report, /&lt;Visitor&gt;/);
   assert.doesNotMatch(report, /<Visitor>/);
+  const laterFocusReport = reportMarkup(calculate(lowPilot), '<Visitor>', routes[0], goals[0]);
+  assert.notEqual(report, laterFocusReport);
+  assert.match(laterFocusReport, /Compare one deliverable with the way you previously made it/);
+  assert.notEqual(reportMarkup(mixed, 'Visitor', routes[0], goals[0]), reportMarkup(mixed, 'Visitor', routes[0], goals[3]));
+  const smallReport = reportMarkup(mixed, 'Visitor', routes[1], goals[1]);
+  const enterpriseReport = reportMarkup(mixed, 'Visitor', routes[5], goals[1]);
+  assert.match(smallReport, /Agree on a tool, shared instructions, and customer data checks/);
+  assert.match(enterpriseReport, /Agree on role-based tools, skills, and governance across units/);
+  assert.match(enterpriseReport, /cycle time, errors, and operating cost/);
+  assert.match(script, /Review your 15 answers/);
+  assert.match(script, /data-edit-index/);
 });
 
 test('engagement paths lead to evidence and a specific enquiry', async () => {

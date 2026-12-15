@@ -560,6 +560,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .guide-experiment{padding:20px;background:#e8edff}
 .guide-experiment p:last-child{margin-bottom:0}
 .guide-copy-status{margin:12px 0 0;min-height:1em;font-size:14px}
+.guide-review>p{max-width:65ch;color:var(--muted)}
+.guide-review section{margin-top:25px;padding-top:16px;border-top:1px solid #d4e5f7}
+.guide-review h4{margin:0 0 10px;color:var(--navy);font:700 19px/1.25 var(--serif)}
+.guide-review-row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:13px 0;border-top:1px solid #e0e8f3}
+.guide-review-row:first-of-type{border-top:0}
+.guide-review-row strong,.guide-review-row span{display:block}
+.guide-review-row strong{font-size:14px;line-height:1.4;color:var(--navy)}
+.guide-review-row span{margin-top:5px;font-size:13px;line-height:1.45;color:var(--muted)}
+.guide-review-row button{flex:none;border:1px solid #a7bee5;background:#fff;color:var(--blue);border-radius:7px;padding:8px 13px;font-weight:700;cursor:pointer}
+.guide-review-row button:hover{background:#e9edff}
+@media(max-width:620px){.guide-review-row{align-items:flex-start}.guide-review-row button{margin-top:2px}}
 @media(max-width:700px){.start-hero{padding:85px 0 42px}.starting-point{padding-top:43px}.starting-guide{padding:20px;min-height:0}.guide-route-fields,.guide-options,.guide-plan{grid-template-columns:1fr}.guide-progress{display:block}.guide-progress>div{width:100%;margin-top:10px}.guide-result-actions{align-items:flex-start;flex-direction:column}}
 /* Contact: a clear primary enquiry path with an email fallback. */
 .contact-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:start;padding-block:70px 110px}
