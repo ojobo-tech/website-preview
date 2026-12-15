@@ -47,6 +47,27 @@ test('Ari publishes the complete dictionary with distinct, crawlable term pages'
   }
 });
 
+test('Ari search offers accessible suggestions and each question path resolves to real terms', async () => {
+  const html = await read('dist/ari/index.html');
+  const script = await read('ari.js');
+  const core = JSON.parse(await read('assets/ari-terms.json'));
+  const pack = JSON.parse(await read('assets/ari-business-terms.json'));
+  const names = new Set([...core, ...pack.terms].map(term => term.name));
+  assert.match(html, /role="combobox"[^>]*aria-controls="ari-suggestions"/);
+  assert.match(html, /id="ari-suggestions" role="listbox"/);
+  for (const path of ['value', 'adoption', 'delivery']) assert.ok(html.includes(`data-ari-path="${path}"`));
+  const pathBlock = script.match(/const paths = (\{[\s\S]*?\});/);
+  assert.ok(pathBlock);
+  const paths = runInNewContext(`(${pathBlock[1]})`);
+  for (const terms of Object.values(paths)) {
+    assert.ok(terms.length >= 6);
+    for (const term of terms) assert.ok(names.has(term), `Missing Ari term: ${term}`);
+  }
+  assert.match(script, /aria-activedescendant/);
+  assert.match(script, /event\.key === 'ArrowDown'/);
+  assert.match(script, /event\.key === 'Enter'/);
+});
+
 test('content catalog has the editable collections and valid IDs', () => {
   assert.equal(data.version, 1);
   for (const kind of ['essays', 'projects', 'research', 'events', 'reading']) {

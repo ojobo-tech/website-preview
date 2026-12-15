@@ -11,11 +11,23 @@ if (searchInput) {
   const clear = document.querySelector('#ari-clear');
   const sort = document.querySelector('#ari-sort');
   const random = document.querySelector('#ari-random');
+  const suggestions = document.querySelector('#ari-suggestions');
+  const suggestionStatus = document.querySelector('#ari-suggestion-status');
+  const paths = {
+    value: ['Business Outcome', 'AI Opportunity', 'AI Use Case', 'Use Case Prioritization', 'Use Case Scoring', 'Value Hypothesis', 'Return on AI Investment', 'Value Realization'],
+    adoption: ['AI Readiness', 'AI Literacy', 'AI Enablement', 'Role-Based AI Training', 'Change Management', 'AI Adoption', 'Adoption Rate', 'AI Maturity'],
+    delivery: ['Workflow Mapping', 'Workflow Redesign', 'AI Pilot', 'Pilot Success Criteria', 'AI Implementation', 'AI Integration', 'Human Review', 'Scaling AI']
+  };
+  const featured = ['AI Readiness', 'AI Adoption', 'AI Enablement', 'AI Strategy', 'AI Transformation', 'AI Use Case'];
   let terms = [];
   let category = 'All subjects';
+  let path = null;
   let shown = 24;
+  let suggested = [];
+  let activeSuggestion = -1;
   const params = new URLSearchParams(location.search);
   searchInput.value = params.get('q') || '';
+  path = !searchInput.value && Object.hasOwn(paths, params.get('path')) ? params.get('path') : null;
   const tidy = text => String(text || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const excerpt = text => { const clean = String(text || '').trim(); return clean.length > 155 ? `${clean.slice(0, 152).trimEnd()}…` : clean; };
   const card = term => `<a class="ari-card" href="${ariUrl(term)}"><span class="ari-card-category">${ariEscape(term.category)}</span><h3>${ariEscape(term.name)}</h3><p>${ariEscape(excerpt(term.plain))}</p><span class="ari-card-action">Explore this term</span></a>`;
@@ -24,21 +36,71 @@ if (searchInput) {
     const q = searchInput.value.trim();
     if (q) next.searchParams.set('q', q); else next.searchParams.delete('q');
     if (category !== 'All subjects') next.searchParams.set('subject', category); else next.searchParams.delete('subject');
+    if (path) next.searchParams.set('path', path); else next.searchParams.delete('path');
     history.replaceState(null, '', next.pathname + next.search + next.hash);
+  };
+  const score = (term, query) => {
+    const name = tidy(term.name);
+    const aliases = (term.aliases || []).map(tidy);
+    if (name === query || aliases.includes(query)) return 0;
+    if (name.startsWith(query)) return 1;
+    if (aliases.some(alias => alias.startsWith(query))) return 2;
+    if (name.split(' ').some(word => word.startsWith(query))) return 3;
+    if (name.includes(query) || aliases.some(alias => alias.includes(query))) return 4;
+    if (query.length >= 3 && tidy([term.plain, term.technical, term.leadership].join(' ')).includes(query)) return 5;
+    return Infinity;
+  };
+  const ranked = query => terms.map(term => ({ term, rank: score(term, query) })).filter(entry => entry.rank !== Infinity).sort((a, b) => a.rank - b.rank || ((query === 'ai' && featured.includes(a.term.name) ? featured.indexOf(a.term.name) : 999) - (query === 'ai' && featured.includes(b.term.name) ? featured.indexOf(b.term.name) : 999)) || a.term.name.localeCompare(b.term.name));
+  const closeSuggestions = () => {
+    suggestions.hidden = true;
+    suggestions.innerHTML = '';
+    suggested = [];
+    activeSuggestion = -1;
+    searchInput.setAttribute('aria-expanded', 'false');
+    searchInput.removeAttribute('aria-activedescendant');
+    suggestionStatus.textContent = '';
+  };
+  const selectSuggestion = index => {
+    activeSuggestion = index;
+    for (const [position, option] of [...suggestions.children].entries()) option.setAttribute('aria-selected', String(position === index));
+    if (index >= 0) searchInput.setAttribute('aria-activedescendant', `ari-suggestion-${index}`);
+    else searchInput.removeAttribute('aria-activedescendant');
+  };
+  const showSuggestions = () => {
+    const query = tidy(searchInput.value);
+    if (!query || !terms.length) { closeSuggestions(); return; }
+    suggested = ranked(query).filter(entry => entry.rank < 5).slice(0, 6).map(entry => entry.term);
+    if (!suggested.length) { closeSuggestions(); return; }
+    suggestions.innerHTML = suggested.map((term, index) => `<li id="ari-suggestion-${index}" role="option" aria-selected="false" data-index="${index}"><span>${ariEscape(term.name)}</span><small>${ariEscape(term.category)}</small></li>`).join('');
+    suggestions.hidden = false;
+    searchInput.setAttribute('aria-expanded', 'true');
+    activeSuggestion = -1;
+    searchInput.removeAttribute('aria-activedescendant');
+    suggestionStatus.textContent = `${suggested.length} suggested ${suggested.length === 1 ? 'term' : 'terms'} available. Use arrow keys to choose one.`;
+  };
+  const syncPath = () => {
+    for (const link of document.querySelectorAll('[data-ari-path]')) {
+      if (link.dataset.ariPath === path) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
   };
   const render = () => {
     const query = tidy(searchInput.value.trim());
-    let matches = terms.filter(term => (category === 'All subjects' || term.category === category) && (!query || tidy([term.name, term.category, term.plain, term.technical, term.leadership, ...(term.aliases || [])].join(' ')).includes(query)));
-    const score = term => { const name = tidy(term.name); const aliases = tidy((term.aliases || []).join(' ')); return name === query ? 0 : name.startsWith(query) ? 1 : name.includes(query) ? 2 : aliases.includes(query) ? 3 : tidy(term.plain).includes(query) ? 4 : tidy(term.technical).includes(query) ? 5 : 6; };
-    matches.sort((a,b) => sort.value === 'za' ? b.name.localeCompare(a.name) : sort.value === 'az' || !query ? a.name.localeCompare(b.name) : score(a) - score(b) || a.name.localeCompare(b.name));
-    status.textContent = `${matches.length} ${matches.length === 1 ? 'term' : 'terms'}${category === 'All subjects' ? '' : ` in ${category}`}${query ? ` matching “${searchInput.value.trim()}”` : ''}`;
-    results.innerHTML = matches.length ? matches.slice(0, shown).map(card).join('') : `<div class="ari-empty"><h3>No match yet.</h3><p>Try a broader word or choose another subject.</p></div>`;
+    let matches = path ? paths[path].map(name => terms.find(term => term.name === name)).filter(Boolean) : query ? ranked(query).map(entry => entry.term) : [...terms];
+    if (category !== 'All subjects') matches = matches.filter(term => term.category === category);
+    if (sort.value === 'za') matches.sort((a, b) => b.name.localeCompare(a.name));
+    if (sort.value === 'az' || (!path && !query)) matches.sort((a, b) => a.name.localeCompare(b.name));
+    status.textContent = path ? `${matches.length} terms to explore for “${document.querySelector(`[data-ari-path="${path}"] strong`).textContent}”` : `${matches.length} ${matches.length === 1 ? 'term' : 'terms'}${category === 'All subjects' ? '' : ` in ${category}`}${query ? ` matching “${searchInput.value.trim()}”` : ''}`;
+    results.innerHTML = matches.length ? matches.slice(0, shown).map(card).join('') : `<div class="ari-empty"><h3>No match yet.</h3><p>Try a shorter search, choose another subject, or start with one of the questions above.</p><button type="button" id="ari-reset">Show all terms</button></div>`;
     more.hidden = shown >= matches.length;
     clear.hidden = !searchInput.value;
+    syncPath();
     updateUrl();
   };
   const selectCategory = value => {
     category = value;
+    path = null;
+    closeSuggestions();
     shown = 24;
     for (const button of categories.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.category === value));
     render();
@@ -52,11 +114,41 @@ if (searchInput) {
       categories.innerHTML = names.map(name => `<button type="button" data-category="${ariEscape(name)}" aria-pressed="false">${ariEscape(name)}</button>`).join('');
       categories.addEventListener('click', event => { const button = event.target.closest('button[data-category]'); if (button) selectCategory(button.dataset.category); });
       const requested = params.get('subject');
-      selectCategory(names.includes(requested) ? requested : 'All subjects');
+      category = names.includes(requested) ? requested : 'All subjects';
+      for (const button of categories.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.category === category));
+      render();
     })
     .catch(() => { status.textContent = 'The dictionary could not load. Please refresh this page.'; });
-  searchInput.addEventListener('input', () => { shown = 24; render(); });
-  clear.addEventListener('click', () => { searchInput.value = ''; searchInput.focus(); shown = 24; render(); });
+  searchInput.addEventListener('input', () => { path = null; shown = 24; render(); showSuggestions(); });
+  searchInput.addEventListener('focus', showSuggestions);
+  searchInput.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { closeSuggestions(); return; }
+    if (event.key === 'Tab') { closeSuggestions(); return; }
+    if (!suggested.length) return;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      selectSuggestion(event.key === 'ArrowDown' ? (activeSuggestion + 1) % suggested.length : (activeSuggestion <= 0 ? suggested.length - 1 : activeSuggestion - 1));
+    } else if (event.key === 'Enter' && activeSuggestion >= 0) {
+      event.preventDefault();
+      location.href = ariUrl(suggested[activeSuggestion]);
+    }
+  });
+  suggestions.addEventListener('mousedown', event => event.preventDefault());
+  suggestions.addEventListener('click', event => { const option = event.target.closest('[data-index]'); if (option && suggested[Number(option.dataset.index)]) location.href = ariUrl(suggested[Number(option.dataset.index)]); });
+  searchInput.addEventListener('blur', () => setTimeout(closeSuggestions, 100));
+  document.querySelectorAll('[data-ari-path]').forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    path = link.dataset.ariPath;
+    searchInput.value = '';
+    category = 'All subjects';
+    for (const button of categories.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.category === category));
+    shown = 24;
+    closeSuggestions();
+    render();
+    document.querySelector('#explore').scrollIntoView({ behavior: 'smooth' });
+  }));
+  clear.addEventListener('click', () => { searchInput.value = ''; searchInput.focus(); shown = 24; closeSuggestions(); render(); });
+  results.addEventListener('click', event => { if (event.target.closest('#ari-reset')) { searchInput.value = ''; category = 'All subjects'; path = null; selectCategory('All subjects'); searchInput.focus(); } });
   sort.addEventListener('change', render);
   more.addEventListener('click', () => { shown += 24; render(); });
   random.addEventListener('click', () => { if (terms.length) location.href = ariUrl(terms[Math.floor(Math.random() * terms.length)]); });
