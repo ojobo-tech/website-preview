@@ -43,12 +43,12 @@ if (searchInput) {
     for (const button of categories.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.category === value));
     render();
   };
-  fetch(new URL('assets/ari-terms.json', document.baseURI))
-    .then(response => { if (!response.ok) throw new Error('Dictionary unavailable'); return response.json(); })
-    .then(data => {
-      if (!Array.isArray(data) || data.length !== 471) throw new Error('Dictionary incomplete');
-      terms = data;
-      const names = ['All subjects', ...new Set(data.map(term => term.category))];
+  const readTerms = path => fetch(new URL(path, document.baseURI)).then(response => { if (!response.ok) throw new Error('Dictionary unavailable'); return response.json(); });
+  Promise.all([readTerms('assets/ari-terms.json'), readTerms('assets/ari-business-terms.json')])
+    .then(([core, pack]) => {
+      if (!Array.isArray(core) || core.length !== 471 || !Array.isArray(pack.terms) || pack.terms.length !== 60 || !pack.categoryOverrides) throw new Error('Dictionary incomplete');
+      terms = [...core.map(term => ({ ...term, category: pack.categoryOverrides[term.name] || term.category, ...(pack.definitionOverrides?.[term.name] || {}) })), ...pack.terms];
+      const names = ['All subjects', ...new Set(terms.map(term => term.category))];
       categories.innerHTML = names.map(name => `<button type="button" data-category="${ariEscape(name)}" aria-pressed="false">${ariEscape(name)}</button>`).join('');
       categories.addEventListener('click', event => { const button = event.target.closest('button[data-category]'); if (button) selectCategory(button.dataset.category); });
       const requested = params.get('subject');

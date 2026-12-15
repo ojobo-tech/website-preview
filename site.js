@@ -248,7 +248,7 @@ if (search) {
     ['Evidence & publications', 'research.html', 'AI readiness, healthcare, public interest'],
     ['Writing', 'writing.html', 'Articles, briefings and audio'],
     ['Resources', 'resources.html', 'AI starting point, transformation framework, and practical guides'],
-    ['Ari AI dictionary', 'ari.html', '471 AI terms with plain English, technical, and leadership explanations'],
+  ['Ari AI dictionary', 'ari.html', '531 AI terms with plain English, technical, and leadership explanations'],
     ['Reading room', 'reading.html', 'Books, papers and ideas'],
     ['Speaking & events', 'speaking.html', 'Upcoming appearances and speaking topics'],
     ['Contact', 'contact.html', 'Work together']

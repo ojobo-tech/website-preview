@@ -13,11 +13,26 @@ const read = file => readFile(join(root, file), 'utf8');
 const data = JSON.parse(await read('content/site-content.json'));
 
 test('Ari publishes the complete dictionary with distinct, crawlable term pages', async () => {
-  const terms = JSON.parse(await read('assets/ari-terms.json'));
-  assert.equal(terms.length, 471);
+  const core = JSON.parse(await read('assets/ari-terms.json'));
+  const pack = JSON.parse(await read('assets/ari-business-terms.json'));
+  const terms = [...core.map(term => ({ ...term, category: pack.categoryOverrides[term.name] || term.category, ...(pack.definitionOverrides?.[term.name] || {}) })), ...pack.terms];
+  assert.equal(core.length, 471);
+  assert.equal(pack.terms.length, 60);
+  assert.equal(Object.keys(pack.relatedTerms).length, 60);
+  assert.equal(terms.length, 531);
+  assert.equal(new Set(terms.map(term => term.id)).size, terms.length);
   assert.equal(new Set(terms.map(term => term.name)).size, terms.length);
-  assert.equal(new Set(terms.map(term => term.category)).size, 8);
+  assert.equal(new Set(terms.map(term => term.category)).size, 9);
   for (const term of terms) for (const lens of ['plain', 'technical', 'leadership']) assert.ok(term[lens]?.trim(), `${term.name} is missing ${lens}`);
+  assert.equal(terms.filter(term => term.category === 'Business & Strategy').length, 64);
+  assert.equal(terms.find(term => term.name === 'CrewAI').category, 'Tools & Organizations');
+  assert.match(terms.find(term => term.name === 'EU AI Act').plain, /law that sets rules/);
+  for (const slug of ['ai-enablement', 'workflow-redesign', 'ai-center-of-excellence', 'return-on-ai-investment']) {
+    const page = await read(`dist/ari/${slug}/index.html`);
+    assert.match(page, /aria-label="Explanation lens"/);
+    assert.match(page, /Business &amp; Strategy/);
+  }
+  assert.match(await read('dist/ari/ai-enablement/index.html'), /href="\/ari\/ai-literacy\/"/);
   const sample = await read('dist/ari/ai-agents/index.html');
   assert.match(sample, /AI Agents/);
   assert.match(sample, /aria-label="Explanation lens"/);
@@ -25,7 +40,11 @@ test('Ari publishes the complete dictionary with distinct, crawlable term pages'
   assert.doesNotMatch(sample, /href="\/ari\/accuracy\/"/);
   assert.match(sample, /application\/ld\+json/);
   assert.match(await read('dist/resources/index.html'), /Ari: the AI dictionary/);
-  if (process.env.SITE_PREVIEW !== 'true') assert.match(await read('dist/sitemap.xml'), /\/ari\/ai-agents\//);
+  if (process.env.SITE_PREVIEW !== 'true') {
+    const sitemap = await read('dist/sitemap.xml');
+    assert.match(sitemap, /\/ari\/ai-agents\//);
+    assert.match(sitemap, /\/ari\/ai-enablement\//);
+  }
 });
 
 test('content catalog has the editable collections and valid IDs', () => {
@@ -543,6 +562,7 @@ test('a sample publication builds its pages while a draft stays private', async 
       await copyFile(join(root, file), join(fixture, file));
     }
     await copyFile(join(root, 'assets', 'ari-terms.json'), join(fixture, 'assets', 'ari-terms.json'));
+    await copyFile(join(root, 'assets', 'ari-business-terms.json'), join(fixture, 'assets', 'ari-business-terms.json'));
     await copyFile(join(root, 'content', 'analytics.json'), join(fixture, 'content', 'analytics.json'));
     const sample = structuredClone(data);
     sample.essays.push({ ...sample.essays[0], id: 'sample-essay', title: 'Sample Essay', body: '## A section\nA **bold** idea and a [source](https://example.com).', publishedAt: '2026-10-18', tags: ['Systems'], audio: 'assets/sample.mp3', questions: [{ question: 'What changes?', answer: 'The example changes.' }], status: 'published' });

@@ -1,0 +1,454 @@
+{
+  "categoryOverrides": {
+    "AI Wrapper": "Infrastructure",
+    "AI Regulation": "Safety & Ethics",
+    "EU AI Act": "Safety & Ethics",
+    "Meta AI": "Tools & Organizations",
+    "Scale AI": "Tools & Organizations",
+    "AI Spring": "Foundations",
+    "AutoML": "Training & Optimization",
+    "CrewAI": "Tools & Organizations",
+    "OpenAI": "Tools & Organizations",
+    "Anthropic": "Tools & Organizations",
+    "Google DeepMind": "Tools & Organizations",
+    "AutoGen": "Tools & Organizations",
+    "LangGraph": "Tools & Organizations",
+    "DSPy": "Tools & Organizations",
+    "Semantic Kernel": "Tools & Organizations",
+    "Pinecone": "Tools & Organizations",
+    "Chroma": "Tools & Organizations",
+    "Weaviate": "Tools & Organizations",
+    "Qdrant": "Tools & Organizations"
+  },
+  "definitionOverrides": {
+    "EU AI Act": {
+      "plain": "The EU AI Act is a European Union law that sets rules for developing and using certain AI systems. Requirements depend on the system and how it is used; the law is already in force, with provisions applying on different dates.",
+      "technical": "Regulation (EU) 2024/1689 uses a risk-based framework, including prohibited uses, transparency duties, and requirements for specified high-risk systems. Roles and application dates matter; consult the current official text for a particular use.",
+      "leadership": "If your organization offers or uses AI in the EU, identify its role, the intended use, and which rules apply before rollout. Have qualified advisers review consequential or regulated uses."
+    }
+  },
+  "relatedTerms": {
+    "AI Enablement": ["AI Literacy", "Role-Based AI Training", "AI Adoption"],
+    "AI Literacy": ["AI Enablement", "Role-Based AI Training", "AI Readiness"],
+    "AI Adoption": ["AI Enablement", "AI Implementation", "Adoption Rate"],
+    "AI Implementation": ["AI Pilot", "AI Integration", "AI Adoption"],
+    "AI Transformation": ["Workflow Redesign", "AI Operating Model", "Value Realization"],
+    "AI Nativity": ["AI Transformation", "AI Maturity", "AI Operating Model"],
+    "AI Maturity": ["AI Readiness", "AI Adoption", "AI Transformation"],
+    "AI Readiness": ["Capability Gap", "Data Readiness", "AI Pilot"],
+    "Role-Based AI Training": ["AI Literacy", "AI Enablement", "Change Management"],
+    "Change Management": ["AI Adoption", "Workflow Redesign", "Role-Based AI Training"],
+    "AI Strategy": ["Business Outcome", "Use Case Portfolio", "AI Operating Model"],
+    "AI Operating Model": ["AI Center of Excellence", "Process Owner", "AI Strategy"],
+    "AI Center of Excellence": ["AI Operating Model", "AI Enablement", "Use Case Portfolio"],
+    "Executive Sponsorship": ["AI Strategy", "Process Owner", "Value Realization"],
+    "Process Owner": ["Workflow", "Executive Sponsorship", "Success Metric"],
+    "AI Policy": ["AI Governance", "AI Risk Appetite", "Shadow AI"],
+    "AI Risk Appetite": ["AI Policy", "Use Case Scoring", "AI Pilot"],
+    "AI Procurement": ["Vendor Evaluation", "Build vs Buy", "Total Cost of Ownership"],
+    "Build vs Buy": ["AI Procurement", "Vendor Evaluation", "Business Case for AI"],
+    "Vendor Evaluation": ["AI Procurement", "Build vs Buy", "Pilot Success Criteria"],
+    "Business Outcome": ["Value Hypothesis", "Success Metric", "Value Realization"],
+    "AI Opportunity": ["AI Use Case", "Workflow Mapping", "Use Case Prioritization"],
+    "AI Use Case": ["AI Opportunity", "Use Case Scoring", "AI Pilot"],
+    "Use Case Portfolio": ["AI Portfolio", "Use Case Prioritization", "AI Strategy"],
+    "Use Case Prioritization": ["Use Case Scoring", "Use Case Portfolio", "AI Opportunity"],
+    "Use Case Scoring": ["Use Case Prioritization", "AI Risk Appetite", "Value Hypothesis"],
+    "Value Hypothesis": ["Business Outcome", "AI Pilot", "Baseline"],
+    "Business Case for AI": ["Value Hypothesis", "Total Cost of Ownership", "Return on AI Investment"],
+    "Capability Gap": ["AI Readiness", "Role-Based AI Training", "Data Readiness"],
+    "Data Readiness": ["Capability Gap", "AI Use Case", "AI Integration"],
+    "Workflow": ["Workflow Mapping", "Workflow Redesign", "Process Owner"],
+    "Workflow Mapping": ["Workflow", "Process Bottleneck", "Value Stream Mapping"],
+    "Workflow Redesign": ["Workflow Mapping", "AI Integration", "AI Transformation"],
+    "Process Bottleneck": ["Workflow Mapping", "Handoff", "Productivity Gain"],
+    "Handoff": ["Workflow", "Exception Handling", "AI Integration"],
+    "Exception Handling": ["Human Review", "Human-in-the-Loop", "AI Implementation"],
+    "Human Review": ["Human-in-the-Loop", "Exception Handling", "AI Evaluation"],
+    "Human-in-the-Loop": ["Human Review", "AI Policy", "AI Implementation"],
+    "AI Integration": ["AI Implementation", "Workflow Redesign", "Data Readiness"],
+    "Shadow AI": ["AI Policy", "AI Enablement", "AI Governance"],
+    "AI Pilot": ["Proof of Concept", "Pilot Success Criteria", "Baseline"],
+    "Proof of Concept": ["AI Pilot", "AI Evaluation", "Value Hypothesis"],
+    "Pilot Success Criteria": ["AI Pilot", "Success Metric", "AI Evaluation"],
+    "Baseline": ["Success Metric", "AI Pilot", "Value Realization"],
+    "Success Metric": ["Baseline", "Business Outcome", "Value Realization"],
+    "AI Evaluation": ["Pilot Success Criteria", "Human Review", "AI Pilot"],
+    "Scaling AI": ["AI Implementation", "AI Portfolio", "Continuous Improvement"],
+    "Continuous Improvement": ["Scaling AI", "AI Evaluation", "Value Realization"],
+    "Return on AI Investment": ["Value Realization", "Total Cost of Ownership", "Business Case for AI"],
+    "Value Realization": ["Return on AI Investment", "Success Metric", "Time to Value"],
+    "Time to Value": ["Value Realization", "AI Pilot", "Use Case Prioritization"],
+    "Total Cost of Ownership": ["AI Procurement", "Return on AI Investment", "Cost to Serve"],
+    "Cost to Serve": ["Total Cost of Ownership", "Productivity Gain", "Customer Experience"],
+    "Productivity Gain": ["Capacity Creation", "Workflow Redesign", "Business Outcome"],
+    "Capacity Creation": ["Productivity Gain", "Revenue Enablement", "Value Realization"],
+    "Revenue Enablement": ["Capacity Creation", "Customer Experience", "Business Outcome"],
+    "Customer Experience": ["Revenue Enablement", "Cost to Serve", "Business Outcome"],
+    "Adoption Rate": ["AI Adoption", "Success Metric", "Value Realization"],
+    "AI Portfolio": ["Use Case Portfolio", "Scaling AI", "AI Strategy"],
+    "Value Stream Mapping": ["Workflow Mapping", "Process Bottleneck", "Workflow Redesign"]
+  },
+  "terms": [
+    {
+      "id": 472, "name": "AI Enablement", "category": "Business & Strategy",
+      "plain": "AI enablement is helping people use AI effectively in their actual work. For example, a team gets suitable tools, practice, guidance, and support for a customer-service workflow.",
+      "technical": "An enablement program combines access, role-specific skills, workflow design, policies, support, and feedback. It measures whether people can perform a task well, rather than counting training attendance alone.",
+      "leadership": "Ask which roles and workflows need support, who will own it, and what better performance would look like. Buying licenses without changing the work is not an enablement plan."
+    },
+    {
+      "id": 473, "name": "AI Literacy", "category": "Business & Strategy",
+      "plain": "AI literacy is knowing enough about AI to use it thoughtfully, question its output, and recognize its limits. A literate user checks a generated answer before relying on it.",
+      "technical": "Literacy covers basic system behavior, task fit, prompting and context, verification, data handling, and escalation. The required depth differs by role and by the consequences of an error.",
+      "leadership": "Define the skills each group actually needs: leaders, frontline staff, builders, and reviewers need different practice. Test learning through work, not only a quiz."
+    },
+    {
+      "id": 474, "name": "AI Adoption", "category": "Business & Strategy",
+      "plain": "AI adoption happens when people use AI as part of a repeatable way of working, rather than trying it once or chatting occasionally. A team might use an approved assistant in a documented intake process.",
+      "technical": "Adoption can be observed through active use in defined workflows, user coverage, task completion, quality, and sustained behavior over time. Usage alone does not establish business value.",
+      "leadership": "Look for real use by the people doing the work, with support and oversight. Track whether outcomes improve alongside usage so adoption does not become a vanity metric."
+    },
+    {
+      "id": 475, "name": "AI Implementation", "category": "Business & Strategy",
+      "plain": "AI implementation is putting an AI-supported solution into real use. It includes fitting the tool into the process, preparing people, and handling mistakes or exceptions.",
+      "technical": "Implementation covers integration, data access, permissions, testing, monitoring, human review, operating ownership, and rollout. A successful demo is not yet an implementation.",
+      "leadership": "Name the process owner and success measure before launch. Budget for training and ongoing operation as well as development."
+    },
+    {
+      "id": 476, "name": "AI Transformation", "category": "Business & Strategy",
+      "plain": "AI transformation changes how work is designed and how an organization creates value with AI. For example, a service team redesigns intake, decisions, and follow-up instead of only speeding up one email.",
+      "technical": "Transformation coordinates process redesign, data, technology, roles, governance, capability, and performance measurement across connected work. It goes beyond isolated tool adoption.",
+      "leadership": "Judge transformation by sustained changes in outcomes and operating practice, not the number of pilots or licenses. The starting point is a valuable problem."
+    },
+    {
+      "id": 477, "name": "AI Nativity", "category": "Business & Strategy", "aliases": ["AI Native", "AI-Native Organization"],
+      "plain": "AI nativity describes a business designed to use AI as a normal part of creating and delivering value. AI shapes the work and the offering from the start, rather than being added afterward.",
+      "technical": "An AI-native operating model embeds AI in product or service design, workflows, data feedback, roles, controls, and continuous improvement. It is a description of an operating model, not a formal certification.",
+      "leadership": "Ask whether AI changes the customer experience, capacity, or economics of the business in a durable way. Heavy tool use alone does not make an organization AI-native."
+    },
+    {
+      "id": 478, "name": "AI Maturity", "category": "Business & Strategy",
+      "plain": "AI maturity describes how far a person or organization has progressed from knowing about AI to using it reliably and improving results. Different teams may be at different stages.",
+      "technical": "Maturity assessments examine evidence across strategy, people, process, data, technology, governance, and value. A single average score can hide weak areas or uneven adoption.",
+      "leadership": "Use maturity as a planning aid, not a badge. Look at the practices and evidence behind a level, then identify the next capability to build."
+    },
+    {
+      "id": 479, "name": "AI Readiness", "category": "Business & Strategy",
+      "plain": "AI readiness is how prepared you are to try or use AI for a particular purpose. A team may be ready for a low-risk drafting task but not for an automated customer decision.",
+      "technical": "Readiness depends on the use case, process clarity, data and access, skills, ownership, technical fit, and controls. It is context-specific rather than one universal percentage.",
+      "leadership": "Ask 'ready for what, at what scope?' Identify the missing conditions for a worthwhile test instead of waiting for the whole organization to be 'ready.'"
+    },
+    {
+      "id": 480, "name": "Role-Based AI Training", "category": "Business & Strategy",
+      "plain": "Role-based AI training teaches people the AI skills needed for their own jobs. A manager learning to evaluate an AI use case needs different exercises from a support agent learning to review drafts.",
+      "technical": "Training maps tasks, tools, risk, and required judgment to specific roles; practice and assessment use representative work examples and refresh as workflows change.",
+      "leadership": "Fund practice for the roles affected by a rollout, including supervisors and reviewers. Check whether trained people can perform the new workflow safely and well."
+    },
+    {
+      "id": 481, "name": "Change Management", "category": "Business & Strategy",
+      "plain": "Change management helps people move from an old way of working to a new one. With AI, that means explaining the purpose, addressing concerns, practicing the new process, and listening to feedback.",
+      "technical": "A change plan identifies affected roles, sponsors, communication, training, support, adoption signals, and a feedback loop. It works alongside technical deployment.",
+      "leadership": "Make the work change explicit. Give people time and support to learn, and use their feedback to fix process problems rather than treating resistance as the only obstacle."
+    },
+    {
+      "id": 482, "name": "AI Strategy", "category": "Business & Strategy",
+      "plain": "An AI strategy explains which outcomes matter, where AI may help, and how the organization will act. It should connect choices about people, processes, tools, and measurement.",
+      "technical": "A usable strategy links goals to prioritized use cases, capability and data requirements, governance, owners, sequencing, resources, and measurable outcomes.",
+      "leadership": "A strategy should help you say yes, no, or not yet to a proposed use case. Revisit it as evidence and business needs change."
+    },
+    {
+      "id": 483, "name": "AI Operating Model", "category": "Business & Strategy",
+      "plain": "An AI operating model describes how AI work gets chosen, built, approved, used, and improved. It names who does what when an idea moves from pilot to everyday operation.",
+      "technical": "It defines decision rights, ownership, delivery teams, standards, shared platforms, risk review, training, support, and value tracking across the AI lifecycle.",
+      "leadership": "Choose enough coordination to avoid duplicate or unsafe work without slowing useful experiments. A small business and a large institution need different levels of formality."
+    },
+    {
+      "id": 484, "name": "AI Center of Excellence", "category": "Business & Strategy", "aliases": ["AI CoE", "AI Centre of Excellence"],
+      "plain": "An AI Center of Excellence is a group that helps teams use AI well across an organization. It can share guidance, skills, reusable methods, and support for difficult decisions.",
+      "technical": "A CoE may coordinate use-case intake, standards, governance, architecture, training, evaluation, and reusable capabilities. Its authority and services should be explicit; it need not build every solution itself.",
+      "leadership": "Create one when multiple teams need consistent support and decision making. Give it a clear mandate and partners in the business so it enables delivery rather than becoming a bottleneck."
+    },
+    {
+      "id": 485, "name": "Executive Sponsorship", "category": "Business & Strategy",
+      "plain": "Executive sponsorship means a leader actively supports an initiative, removes obstacles, and takes responsibility for its intended result. A name on a slide is not enough.",
+      "technical": "A sponsor authorizes priorities and resources, resolves cross-team dependencies, sets decision points, and receives outcome and risk reporting.",
+      "leadership": "For a consequential AI initiative, agree who can make tradeoffs and who owns the result. Sponsorship should continue after the pilot."
+    },
+    {
+      "id": 486, "name": "Process Owner", "category": "Business & Strategy",
+      "plain": "A process owner is responsible for how a workflow performs from start to finish. For example, the person accountable for customer intake owns more than the AI tool used in one step.",
+      "technical": "The owner defines performance targets, approves process changes, coordinates handoffs and exceptions, and reviews quality and outcomes after rollout.",
+      "leadership": "Name an owner before redesigning a workflow. A technology team can deliver a tool, but someone in the business must own the changed work."
+    },
+    {
+      "id": 487, "name": "AI Policy", "category": "Business & Strategy",
+      "plain": "An AI policy tells people what AI use is allowed, restricted, or requires review. It might explain which information may be entered into a tool and who approves a new use case.",
+      "technical": "Policies define scope, approved tools, data classes, roles, accountability, review, incident response, and update procedures; implementation turns them into usable controls and guidance.",
+      "leadership": "Write rules people can apply to real tasks and give them a path for questions. An unread policy will not manage risk or support adoption."
+    },
+    {
+      "id": 488, "name": "AI Risk Appetite", "category": "Business & Strategy",
+      "plain": "AI risk appetite is the amount and type of uncertainty an organization is willing to accept for a use case. A drafting aid may be acceptable where an unsupervised decision about a person is not.",
+      "technical": "Risk appetite guides thresholds for data sensitivity, decision impact, autonomy, oversight, testing, and escalation. The applied controls depend on context and applicable obligations.",
+      "leadership": "State which uses can move quickly and which need stronger review. A high expected payoff should not silently override a serious risk."
+    },
+    {
+      "id": 489, "name": "AI Procurement", "category": "Business & Strategy",
+      "plain": "AI procurement is choosing and buying an AI product or service for a defined need. It includes checking what the vendor offers, what it costs, and how it will fit the work.",
+      "technical": "Evaluation may cover security, data terms, access controls, model behavior, integration, support, exit options, usage pricing, and contract obligations.",
+      "leadership": "Start with the outcome and workflow, then compare products. Include recurring usage and change costs, not only the subscription price."
+    },
+    {
+      "id": 490, "name": "Build vs Buy", "category": "Business & Strategy", "aliases": ["Build or Buy"],
+      "plain": "Build vs buy asks whether to create a solution yourself, use an existing product, or combine both. A standard meeting summary may need no custom build; a unique service workflow might.",
+      "technical": "Compare requirements, integration, data control, differentiation, total cost, delivery time, maintenance, vendor dependence, and the team's capacity to operate the solution.",
+      "leadership": "Do not build merely because AI makes a prototype easy. Choose the path that delivers and sustains the needed outcome."
+    },
+    {
+      "id": 491, "name": "Vendor Evaluation", "category": "Business & Strategy",
+      "plain": "Vendor evaluation is checking whether an AI supplier can meet your real needs. A polished demonstration is only a starting point; test it with work like yours.",
+      "technical": "Use representative tasks and acceptance criteria to assess quality, reliability, data handling, integration, accessibility, support, pricing, and portability.",
+      "leadership": "Ask who will own the relationship and how you would leave or switch if the product disappoints. Make the buying decision on evidence from your workflow."
+    },
+    {
+      "id": 492, "name": "Business Outcome", "category": "Business & Strategy",
+      "plain": "A business outcome is a change that matters to the organization or its customers, such as faster service, fewer errors, or more capacity. It is different from simply using a new tool.",
+      "technical": "Outcomes are observable changes in performance linked to a process or strategic goal. Define the measure, baseline, time frame, and owner before testing an AI intervention.",
+      "leadership": "State the outcome in terms that people outside the AI team recognize. If no one can say what should improve, the use case needs more work."
+    },
+    {
+      "id": 493, "name": "AI Opportunity", "category": "Business & Strategy",
+      "plain": "An AI opportunity is a place where AI might help achieve a worthwhile result. For example, it might help staff find relevant information faster during customer support.",
+      "technical": "An opportunity identifies a problem or unmet need, affected workflow, potential mechanism for improvement, and evidence needed to test the idea. It is not yet an approved solution.",
+      "leadership": "Look where work is repetitive, slow, error-prone, or constrained by capacity. Include customer value and employee experience, not only labor savings."
+    },
+    {
+      "id": 494, "name": "AI Use Case", "category": "Business & Strategy", "aliases": ["Use Case"],
+      "plain": "An AI use case is a specific way AI could help with a defined task or decision. 'Use AI in sales' is broad; 'summarize incoming leads for a salesperson to review' is a use case.",
+      "technical": "A useful description names the user, process, input, AI-assisted action, human decision, expected outcome, data, and operating constraints.",
+      "leadership": "Insist on enough detail to judge value, feasibility, and risk. A use case should describe changed work, not just a product feature."
+    },
+    {
+      "id": 495, "name": "Use Case Portfolio", "category": "Business & Strategy",
+      "plain": "A use case portfolio is the collection of AI ideas and initiatives an organization is considering or running. It helps leaders see what is being tested, built, or retired.",
+      "technical": "A portfolio records use-case owners, goals, status, dependencies, resources, measures, risks, and decisions. It supports comparison and reuse across teams.",
+      "leadership": "Use a portfolio to avoid duplicate pilots and invest in the strongest opportunities. Even a small business can keep a simple list with owners and next decisions."
+    },
+    {
+      "id": 496, "name": "Use Case Prioritization", "category": "Business & Strategy",
+      "plain": "Use case prioritization is choosing which AI ideas deserve attention first. A high-volume, manageable problem may be a better first test than an ambitious but risky project.",
+      "technical": "Compare candidates on expected value, workflow fit, feasibility, data and skill readiness, effort, dependencies, and risk. Define criteria before ranking to reduce favorite-project bias.",
+      "leadership": "Prioritization is a resource decision. Record why an idea is first, deferred, or rejected, and revisit the ranking when evidence changes."
+    },
+    {
+      "id": 497, "name": "Use Case Scoring", "category": "Business & Strategy",
+      "plain": "Use case scoring gives several AI ideas the same set of questions so they can be compared. It helps a team see why one idea looks promising and where another needs more preparation.",
+      "technical": "A scorecard applies defined scales or weights to value and feasibility factors, while treating serious risk or missing evidence as separate review conditions. Scores are estimates, not proof of return.",
+      "leadership": "Show the reasons and uncertainty behind each score. Do not let an attractive total conceal a data, safety, or ownership problem."
+    },
+    {
+      "id": 498, "name": "Value Hypothesis", "category": "Business & Strategy",
+      "plain": "A value hypothesis is a testable claim about how a change will help. For example, 'AI-assisted intake will cut response time without increasing errors.'",
+      "technical": "It links an intervention to a target population, mechanism, measurable outcome, baseline, and test period. A pilot checks whether the claim holds in real work.",
+      "leadership": "Write the claim before buying or building. Include what would make you stop or change direction if the result does not appear."
+    },
+    {
+      "id": 499, "name": "Business Case for AI", "category": "Business & Strategy",
+      "plain": "A business case for AI explains why a proposed use is worth the time, money, and change it requires. It describes the expected benefit, cost, and evidence behind the estimate.",
+      "technical": "A business case includes scope, alternatives, implementation and operating costs, benefit assumptions, risks, dependencies, measurement, and decision points.",
+      "leadership": "Compare the AI option with improving the process without AI. Keep assumptions visible so you can revise the case after a pilot."
+    },
+    {
+      "id": 500, "name": "Capability Gap", "category": "Business & Strategy",
+      "plain": "A capability gap is something people or an organization need but do not yet have to deliver a desired result. It could be data access, a skill, a process owner, or a review practice.",
+      "technical": "Gap analysis compares current and required capabilities for a specific use case, identifies dependencies, and estimates the effort to close each gap.",
+      "leadership": "Use gaps to sequence work. A missing condition may call for training or process repair before a new AI product."
+    },
+    {
+      "id": 501, "name": "Data Readiness", "category": "Business & Strategy",
+      "plain": "Data readiness asks whether the information needed for a use case exists, can be accessed appropriately, and is good enough to use. A document assistant needs reliable, current documents.",
+      "technical": "Assess availability, quality, permissions, freshness, coverage, ownership, and integration for the intended workflow; readiness is specific to the use case.",
+      "leadership": "Test with real examples before promising results. If the data is missing or unreliable, plan the data work explicitly."
+    },
+    {
+      "id": 502, "name": "Workflow", "category": "Business & Strategy",
+      "plain": "A workflow is the sequence of steps people and systems follow to get something done. For example, a customer request moves from intake to review, response, and follow-up.",
+      "technical": "A workflow includes tasks, decisions, inputs, outputs, handoffs, exceptions, roles, and systems. The actual workflow may differ from the written procedure.",
+      "leadership": "Observe how the work really happens before adding AI. Improving one task may not improve the outcome if the delay lies elsewhere."
+    },
+    {
+      "id": 503, "name": "Workflow Mapping", "category": "Business & Strategy",
+      "plain": "Workflow mapping draws out how work currently moves from start to finish. It shows who does each step, where information comes from, and where delays occur.",
+      "technical": "Map the as-is process, decision points, handoffs, systems, wait times, volumes, exceptions, and performance measures. Validate the map with people doing the work.",
+      "leadership": "Use the map to find the real constraint and select a sensible test. A diagram made only by managers may miss informal workarounds."
+    },
+    {
+      "id": 504, "name": "Workflow Redesign", "category": "Business & Strategy",
+      "plain": "Workflow redesign changes the steps, roles, and decisions in a process so it works better. AI may help with one step, while people retain judgment where it matters.",
+      "technical": "A to-be workflow reallocates tasks, defines AI inputs and outputs, review thresholds, exception routes, system integration, and measures against the as-is baseline.",
+      "leadership": "Redesign for the outcome, not just for faster task completion. Ask whether the new workflow improves quality and experience as well as speed."
+    },
+    {
+      "id": 505, "name": "Process Bottleneck", "category": "Business & Strategy",
+      "plain": "A process bottleneck is the step that limits how quickly or reliably the whole process can run. If approvals wait for days, faster drafting may not speed up delivery.",
+      "technical": "Identify constraints through throughput, queue time, rework, capacity, and variation across stages. Test whether changing the suspected bottleneck improves end-to-end performance.",
+      "leadership": "Spend effort where it changes the result. AI applied to a convenient task can create more work downstream if the real constraint remains."
+    },
+    {
+      "id": 506, "name": "Handoff", "category": "Business & Strategy",
+      "plain": "A handoff is the point where work or information passes from one person, team, or system to another. Details often get lost at these points.",
+      "technical": "Handoff design specifies inputs, required context, acceptance, ownership, timing, error checks, and escalation between workflow stages.",
+      "leadership": "Include handoffs when evaluating AI. An assistant may prepare a case quickly, but the next person must still be able to trust and act on it."
+    },
+    {
+      "id": 507, "name": "Exception Handling", "category": "Business & Strategy",
+      "plain": "Exception handling is deciding what happens when a case does not fit the normal process. A customer request with missing information may need a person to review it.",
+      "technical": "Define detection rules, fallback actions, responsible roles, escalation, logging, and recovery for unusual or failed AI-assisted cases.",
+      "leadership": "Ask how the workflow behaves when AI is uncertain or wrong. A process is not ready to scale if nobody owns the exceptions."
+    },
+    {
+      "id": 508, "name": "Human Review", "category": "Business & Strategy",
+      "plain": "Human review means a person checks an AI output before it is used or sent. The reviewer needs enough context and authority to correct or reject it.",
+      "technical": "Review design specifies which outputs require checking, quality criteria, evidence shown, escalation, and records of decisions. Review depth depends on risk.",
+      "leadership": "Do not treat a final 'approve' button as meaningful oversight. Give reviewers time, training, and access to the information needed to judge the result."
+    },
+    {
+      "id": 509, "name": "Human-in-the-Loop", "category": "Business & Strategy", "aliases": ["HITL"],
+      "plain": "Human-in-the-loop means a person takes part in an AI-supported process at a defined point, such as checking an answer or making the final decision.",
+      "technical": "A human may label training examples, validate outputs, approve an action, or handle exceptions. The loop must specify timing, authority, and how feedback affects the system.",
+      "leadership": "Decide where human judgment is essential and design for it. Adding a person without clear responsibility can increase delay without reducing risk."
+    },
+    {
+      "id": 510, "name": "AI Integration", "category": "Business & Strategy",
+      "plain": "AI integration connects an AI capability to the tools, information, and steps people already use. For example, a support assistant retrieves approved knowledge inside the ticket system.",
+      "technical": "Integration covers interfaces, data access, permissions, error handling, monitoring, and process triggers between the AI component and existing systems.",
+      "leadership": "Plan for integration effort before promising a rollout. A capable model can fail to create value if staff must copy information between disconnected systems."
+    },
+    {
+      "id": 511, "name": "Shadow AI", "category": "Business & Strategy",
+      "plain": "Shadow AI is AI use that an organization has not approved or cannot see. Staff may paste work into a personal tool because the official process is slow or unclear.",
+      "technical": "Unmanaged use can create gaps in data protection, access control, quality, records, and vendor oversight. Discovery should distinguish useful unmet needs from harmful practices.",
+      "leadership": "Provide workable approved options and clear guidance while addressing real risks. A ban alone may hide the behavior rather than solve the need behind it."
+    },
+    {
+      "id": 512, "name": "AI Pilot", "category": "Business & Strategy",
+      "plain": "An AI pilot is a limited trial of a proposed use case in real work. It helps a team learn whether the idea improves a result before expanding it.",
+      "technical": "A pilot defines users, scope, duration, baseline, success measures, controls, owner, and a decision rule for continuing, changing, or stopping.",
+      "leadership": "Choose a test small enough to learn quickly but realistic enough to reveal operational problems. Decide in advance what evidence would justify the next step."
+    },
+    {
+      "id": 513, "name": "Proof of Concept", "category": "Business & Strategy", "aliases": ["PoC"],
+      "plain": "A proof of concept checks whether an idea can work in a limited setting. It may show that a model can extract information from sample documents, but not yet that a team can use it in daily work.",
+      "technical": "A PoC tests a key technical assumption with controlled inputs and narrow scope. A pilot then tests value, usability, integration, and risk in a more realistic workflow.",
+      "leadership": "Use a PoC to retire uncertainty, not to declare success. Plan what operational evidence is still needed before rollout."
+    },
+    {
+      "id": 514, "name": "Pilot Success Criteria", "category": "Business & Strategy",
+      "plain": "Pilot success criteria are the conditions a test must meet to count as worth continuing. They might include faster service without more errors or extra burden on staff.",
+      "technical": "Criteria specify measures, baselines, target changes, minimum quality and safety thresholds, sample scope, and decision ownership before a pilot begins.",
+      "leadership": "Agree on a clear decision rule before seeing results. Include quality and risk alongside speed so a weak outcome cannot be presented as a win."
+    },
+    {
+      "id": 515, "name": "Baseline", "category": "Business & Strategy",
+      "plain": "A baseline is how work performs before a change. If customer replies currently take two days, that gives you something to compare with after an AI pilot.",
+      "technical": "Record the current measure, method, sample, period, and variation before intervention. Compare similar cases so changes in volume or case mix do not mislead.",
+      "leadership": "Ask for a credible starting measurement. Without one, reported time savings or quality gains may be only impressions."
+    },
+    {
+      "id": 516, "name": "Success Metric", "category": "Business & Strategy",
+      "plain": "A success metric is a measure used to tell whether a change helped. Examples include response time, error rate, customer satisfaction, or cost per case.",
+      "technical": "Specify the metric definition, data source, baseline, target, owner, and review period. Pair speed or volume measures with quality and risk checks.",
+      "leadership": "Choose measures tied to the outcome people care about. 'Number of prompts' rarely tells you whether customers or staff are better served."
+    },
+    {
+      "id": 517, "name": "AI Evaluation", "category": "Business & Strategy",
+      "plain": "AI evaluation is checking whether an AI-supported solution performs well enough for its intended job. A helpful test uses examples that resemble the work people will actually do.",
+      "technical": "Evaluation combines representative cases, defined measures, human review, failure analysis, and ongoing checks after deployment. Criteria may include accuracy, usefulness, latency, cost, and harm.",
+      "leadership": "Ask what the solution must do reliably and what mistakes are unacceptable. General model benchmarks cannot replace testing in your workflow."
+    },
+    {
+      "id": 518, "name": "Scaling AI", "category": "Business & Strategy",
+      "plain": "Scaling AI means expanding a proven way of using AI to more users, teams, or cases while keeping it useful and controlled.",
+      "technical": "Scaling requires repeatable workflows, integration, support, performance monitoring, governance, cost control, and adaptation to new contexts.",
+      "leadership": "Expand only after a pilot demonstrates value and the team can operate it. Another department may have different data, risks, or working habits."
+    },
+    {
+      "id": 519, "name": "Continuous Improvement", "category": "Business & Strategy",
+      "plain": "Continuous improvement is regularly using results and feedback to make a process better. An AI-assisted workflow may need changes as customer needs or tools evolve.",
+      "technical": "A cycle collects performance and failure signals, identifies causes, tests adjustments, documents changes, and checks whether the outcome improves.",
+      "leadership": "Give someone responsibility for reviewing results after launch. Improvement is part of operating the solution, not a one-time project phase."
+    },
+    {
+      "id": 520, "name": "Return on AI Investment", "category": "Business & Strategy", "aliases": ["AI ROI", "Return on Investment"],
+      "plain": "Return on AI investment asks whether the value created by an AI initiative outweighs what it costs. Count the time and effort to change the work as well as the price of the tool.",
+      "technical": "A financial ROI estimate compares attributable net benefits with total investment over a defined period. Include implementation, usage, maintenance, oversight, and training; also report nonfinancial outcomes separately.",
+      "leadership": "Avoid claiming a return from projected time savings alone. Check whether saved capacity was actually used, service improved, or cost changed."
+    },
+    {
+      "id": 521, "name": "Value Realization", "category": "Business & Strategy",
+      "plain": "Value realization is the point at which expected benefits become observable results. A planned faster process creates value only when people use it and the outcome actually improves.",
+      "technical": "Track baseline, adoption, outcome change, costs, attribution, and persistence after implementation. Separate estimated, measured, and sustained benefits.",
+      "leadership": "Assign someone to verify benefits after launch. A delivered tool is a milestone; realized value is the result."
+    },
+    {
+      "id": 522, "name": "Time to Value", "category": "Business & Strategy",
+      "plain": "Time to value is how long it takes from starting an initiative to seeing a useful result. A small workflow improvement may deliver value sooner than a large custom platform.",
+      "technical": "Measure elapsed time from an agreed starting point to a defined, observed benefit; distinguish first useful result from full payback or long-term impact.",
+      "leadership": "Use time to value when choosing between opportunities, but do not ignore quality or longer-term gains that take more effort to develop."
+    },
+    {
+      "id": 523, "name": "Total Cost of Ownership", "category": "Business & Strategy", "aliases": ["TCO"],
+      "plain": "Total cost of ownership is everything a solution costs to buy, build, run, and maintain. For AI, the subscription or model fee is only one part.",
+      "technical": "TCO includes implementation, integration, data preparation, usage or compute, monitoring, support, training, governance, vendor management, and replacement costs over a set period.",
+      "leadership": "Compare options over their working life, not only their first-month price. Include the people who will operate and review the system."
+    },
+    {
+      "id": 524, "name": "Cost to Serve", "category": "Business & Strategy",
+      "plain": "Cost to serve is the cost of providing a product or service to a customer or case. AI may lower it by reducing rework, but may also add review or technology costs.",
+      "technical": "Estimate direct and allocated labor, technology, support, and exception costs per unit of service; compare similar case types before and after a workflow change.",
+      "leadership": "Watch both cost and service quality. A cheaper process that creates errors or frustrates customers may destroy value."
+    },
+    {
+      "id": 525, "name": "Productivity Gain", "category": "Business & Strategy",
+      "plain": "A productivity gain means getting more useful work done with the same resources, or the same work done with less effort. Faster typing alone is not enough if quality falls.",
+      "technical": "Measure output per unit of time or resource while controlling for quality, rework, case mix, and downstream effects. Distinguish individual task savings from end-to-end gains.",
+      "leadership": "Ask what happened to the time saved and whether the whole process improved. A local speedup is not automatically a business return."
+    },
+    {
+      "id": 526, "name": "Capacity Creation", "category": "Business & Strategy",
+      "plain": "Capacity creation means freeing people or systems to handle more valuable work. If AI helps staff prepare routine reports, they may have more time for customers or complex cases.",
+      "technical": "Estimate net usable capacity after setup, review, exception handling, and rework. Confirm whether the released time can actually be redeployed where demand exists.",
+      "leadership": "Decide how the added capacity will be used before counting it as value. Freed minutes spread across a team may not translate into cash savings."
+    },
+    {
+      "id": 527, "name": "Revenue Enablement", "category": "Business & Strategy",
+      "plain": "Revenue enablement means helping a business earn more by improving its ability to find, serve, or retain customers. AI might shorten proposal preparation so a team can respond to more qualified opportunities.",
+      "technical": "Link an AI-supported process to conversion, throughput, retention, pricing, or new-offer measures while accounting for demand and other factors that affect revenue.",
+      "leadership": "Test the connection to actual sales or service capacity. More generated outreach is not a revenue result unless customers respond and the business can deliver."
+    },
+    {
+      "id": 528, "name": "Customer Experience", "category": "Business & Strategy", "aliases": ["CX"],
+      "plain": "Customer experience is what it feels like for a customer to interact with a business across the whole journey. AI can help answer questions faster, but a wrong or impersonal answer can make the experience worse.",
+      "technical": "Evaluate quality, timeliness, effort, accessibility, trust, resolution, and escalation across touchpoints rather than measuring chatbot response speed alone.",
+      "leadership": "Include customers' outcomes in the AI business case. Make it easy to reach a person when the automated path does not work."
+    },
+    {
+      "id": 529, "name": "Adoption Rate", "category": "Business & Strategy",
+      "plain": "Adoption rate is the share of the intended people or tasks actually using a new way of working. It shows reach, but not whether the change is useful.",
+      "technical": "Define the eligible group, qualifying behavior, time period, and denominator. Pair the rate with frequency, task success, quality, and outcome measures.",
+      "leadership": "A high rate can hide low-value use, and a low rate may signal a poor fit or missing support. Investigate the reason before pushing for more usage."
+    },
+    {
+      "id": 530, "name": "AI Portfolio", "category": "Business & Strategy",
+      "plain": "An AI portfolio is the full set of AI initiatives, tools, and capabilities an organization funds or manages. It includes ideas, pilots, live solutions, and work being retired.",
+      "technical": "Portfolio management tracks investment, ownership, dependencies, reuse, risk, operational cost, adoption, and realized value across initiatives.",
+      "leadership": "Look across projects, not only at each pilot. Shared data, training, or governance may create more value than funding another isolated tool."
+    },
+    {
+      "id": 531, "name": "Value Stream Mapping", "category": "Business & Strategy",
+      "plain": "Value stream mapping shows the steps needed to deliver something a customer values, including waiting and rework. It helps reveal where AI could help and where a simpler process change would do more.",
+      "technical": "A value stream map captures material or information flow, process time, wait time, handoffs, rework, and constraints across an end-to-end service or product journey.",
+      "leadership": "Use it to see the whole flow before automating one step. The aim is a better customer outcome, not simply more AI activity."
+    }
+  ]
+}
