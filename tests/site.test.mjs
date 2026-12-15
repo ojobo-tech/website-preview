@@ -68,6 +68,24 @@ test('Ari search offers accessible suggestions and each question path resolves t
   assert.match(script, /event\.key === 'Enter'/);
 });
 
+test('Ari search prioritizes exact and alias matches, recovers typos, and offers alternatives', async () => {
+  const script = (await read('ari.js')).split('const searchInput =')[0];
+  const sandbox = {};
+  runInNewContext(`${script}\nglobalThis.search = { rank: ariRanked, alternatives: ariAlternatives };`, sandbox);
+  const core = JSON.parse(await read('assets/ari-terms.json'));
+  const pack = JSON.parse(await read('assets/ari-business-terms.json'));
+  const terms = [...core, ...pack.terms];
+  const names = query => sandbox.search.rank(terms, query).slice(0, 4).map(result => result.term.name);
+  assert.equal(names('AI Adoption')[0], 'AI Adoption');
+  assert.equal(names('AI ROI')[0], 'Return on AI Investment');
+  assert.equal(names('AI adoptin')[0], 'AI Adoption');
+  assert.equal(names('workfow')[0], 'Workflow');
+  assert.ok(names('train my team').includes('Role-Based AI Training'));
+  assert.ok(names('where do I start with AI').includes('AI Readiness'));
+  assert.ok(sandbox.search.alternatives(terms, 'adoptiomzz').terms.some(term => term.name === 'AI Adoption'));
+  assert.equal(sandbox.search.alternatives(terms, 'zzzzquartz').label, 'Popular places to start');
+});
+
 test('content catalog has the editable collections and valid IDs', () => {
   assert.equal(data.version, 1);
   for (const kind of ['essays', 'projects', 'research', 'events', 'reading']) {
