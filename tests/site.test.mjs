@@ -322,6 +322,10 @@ test('engagement paths lead to evidence and a specific enquiry', async () => {
   assert.match(training, /Team workshop/);
   for (const tool of ['ChatGPT', 'Claude', 'Gemini', 'Microsoft 365 Copilot']) assert.ok(training.includes(tool));
   for (const area of ['AI tools and literacy', 'Find AI value', 'Workflow and process redesign', 'Hands-on machine learning']) assert.ok(training.includes(area));
+  assert.equal((training.match(/class="training-session-index"/g) || []).length, 6);
+  assert.match(training, /Exercises and technical depth are adapted for nontechnical, technical, and mixed audiences/);
+  assert.match(training, /ChatGPT agents and workflows/);
+  assert.match(training, /Claude mastery for professional work/);
   assert.match(work, /Train people to make AI useful/);
   assert.match(home, /Build skills in AI tools, finding value, redesigning workflows, and practical machine learning/);
   const solutions = await read('dist/build.html');
@@ -329,6 +333,16 @@ test('engagement paths lead to evidence and a specific enquiry', async () => {
   const speaking = await read('dist/speaking.html');
   assert.match(speaking, /For event organizers/);
   assert.match(speaking, /Short speaker biography/);
+  assert.match(speaking, /href="\/training\/#practical-sessions"/);
+  const speakingTopics = [
+    'Turning AI Ambition into Measurable Business Value',
+    'AI Enablement and Transformation: Changing Work, Skills, and Systems',
+    'Leading in the Age of AI: People, Decisions, and the Future of Work',
+    'The Five Stages of AI Maturity',
+    'AI Readiness: Finding Opportunities and Building Leverage'
+  ];
+  for (const title of speakingTopics) assert.ok(speaking.includes(title), title);
+  assert.ok(speaking.indexOf('id="speaking-topics-title"') < speaking.indexOf('id="rutgers-talk-title"'));
   const contact = await read('dist/contact.html');
   assert.match(contact, /data-contact-form/);
   assert.match(contact, /Employment opportunity \/ role/);

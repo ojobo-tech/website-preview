@@ -1144,7 +1144,7 @@
       },
       {
         "key": "text_007",
-        "label": "Section label — Themes",
+        "label": "Section label — Speaking topics",
         "widget": "text"
       },
       {
@@ -1154,7 +1154,7 @@
       },
       {
         "key": "text_009",
-        "label": "Text — Each session can be shaped around the audience and the problem they ar",
+        "label": "Text — Speaking topics introduction",
         "widget": "text"
       },
       {
@@ -1169,32 +1169,22 @@
       },
       {
         "key": "text_010",
-        "label": "H3 heading — AI transformation & work redesign",
+        "label": "H3 heading — Turning AI Ambition into Measurable Business Value",
         "widget": "string"
       },
       {
         "key": "text_011",
-        "label": "Text — Why meaningful change starts with the work and the conditions around i",
+        "label": "Text — Business value talk description",
         "widget": "text"
       },
       {
-        "key": "image_003",
-        "label": "AI transformation & work redesign — image 3",
-        "widget": "image"
-      },
-      {
-        "key": "image_003_alt",
-        "label": "AI transformation & work redesign — image description",
-        "widget": "string"
-      },
-      {
         "key": "text_012",
-        "label": "H3 heading — From use case to working platform",
+        "label": "H3 heading — AI Enablement and Transformation",
         "widget": "string"
       },
       {
         "key": "text_013",
-        "label": "Text — How an idea becomes something people can use, test, and improve.",
+        "label": "Text — Enablement talk description",
         "widget": "text"
       },
       {
@@ -1229,12 +1219,12 @@
       },
       {
         "key": "text_020",
-        "label": "Text — AI literacy & human judgment",
+        "label": "H3 heading — Leading in the Age of AI",
         "widget": "text"
       },
       {
         "key": "text_021",
-        "label": "Text — How people develop the understanding and confidence to use AI crit",
+        "label": "Text — Leadership talk description",
         "widget": "text"
       },
       {
@@ -1278,16 +1268,6 @@
         "widget": "text"
       },
       {
-        "key": "image_004",
-        "label": "Speaking theme image",
-        "widget": "image"
-      },
-      {
-        "key": "image_004_alt",
-        "label": "Speaking theme image description",
-        "widget": "string"
-      },
-      {
         "key": "text_030",
         "label": "Section label — Featured podcast conversation",
         "widget": "text"
@@ -1310,6 +1290,31 @@
       {
         "key": "text_034",
         "label": "Link text — Watch on YouTube",
+        "widget": "text"
+      },
+      {
+        "key": "text_035",
+        "label": "H3 heading — The Five Stages of AI Maturity",
+        "widget": "string"
+      },
+      {
+        "key": "text_036",
+        "label": "Text — AI maturity talk description",
+        "widget": "text"
+      },
+      {
+        "key": "text_037",
+        "label": "H3 heading — AI Readiness and Opportunities",
+        "widget": "string"
+      },
+      {
+        "key": "text_038",
+        "label": "Text — AI readiness talk description",
+        "widget": "text"
+      },
+      {
+        "key": "text_039",
+        "label": "Link text — Explore hands-on AI training",
         "widget": "text"
       }
     ]
@@ -1978,6 +1983,86 @@
         "key": "image_001_alt",
         "label": "Image description",
         "widget": "string"
+      },
+      {
+        "key": "text_034",
+        "label": "Section label — Practical sessions",
+        "widget": "text"
+      },
+      {
+        "key": "text_035",
+        "label": "H2 heading — What your people can learn and practice",
+        "widget": "string"
+      },
+      {
+        "key": "text_036",
+        "label": "Text — Practical sessions introduction",
+        "widget": "text"
+      },
+      {
+        "key": "text_037",
+        "label": "H3 heading — AI literacy and adoption",
+        "widget": "string"
+      },
+      {
+        "key": "text_038",
+        "label": "Text — AI literacy and adoption session",
+        "widget": "text"
+      },
+      {
+        "key": "text_039",
+        "label": "H3 heading — Prompt engineering and verification",
+        "widget": "string"
+      },
+      {
+        "key": "text_040",
+        "label": "Text — Prompt engineering session",
+        "widget": "text"
+      },
+      {
+        "key": "text_041",
+        "label": "H3 heading — ChatGPT agents and workflows",
+        "widget": "string"
+      },
+      {
+        "key": "text_042",
+        "label": "Text — ChatGPT agents and workflows session",
+        "widget": "text"
+      },
+      {
+        "key": "text_043",
+        "label": "H3 heading — Claude mastery",
+        "widget": "string"
+      },
+      {
+        "key": "text_044",
+        "label": "Text — Claude session",
+        "widget": "text"
+      },
+      {
+        "key": "text_045",
+        "label": "H3 heading — Rethinking work and automation",
+        "widget": "string"
+      },
+      {
+        "key": "text_046",
+        "label": "Text — Work redesign and automation session",
+        "widget": "text"
+      },
+      {
+        "key": "text_047",
+        "label": "H3 heading — Building productivity with AI",
+        "widget": "string"
+      },
+      {
+        "key": "text_048",
+        "label": "Text — AI productivity session",
+        "widget": "text"
+      },
+      {
+        "key": "text_049",
+        "label": "Link text — Discuss a practical workshop",
+        "widget": "text"
       }
     ]
   }
