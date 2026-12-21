@@ -276,7 +276,7 @@ for (const term of ariTerms) {
   await mkdir(directory, { recursive:true });
   await writeFile(join(directory, 'index.html'), page, 'utf8');
 }
-const publicPages = ['index.html', 'start-here.html', 'about.html', 'biography.html', 'leadership.html', 'reading.html', 'resources.html', 'ari.html', 'framework.html', 'build.html', 'project-chedvi.html', 'research.html', 'writing.html', 'speaking.html', 'work-with-me.html', 'training.html', 'contact.html', ...expected.keys()];
+const publicPages = ['index.html', 'start-here.html', 'about.html', 'biography.html', 'leadership.html', 'credentials.html', 'reading.html', 'resources.html', 'ari.html', 'framework.html', 'build.html', 'project-chedvi.html', 'research.html', 'writing.html', 'speaking.html', 'work-with-me.html', 'training.html', 'contact.html', ...expected.keys()];
 if (preview) {
   await writeFile(join(publishRoot, 'robots.txt'), 'User-agent: *\nDisallow: /\n', 'utf8');
 } else {

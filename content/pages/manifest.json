@@ -402,7 +402,42 @@
         "key": "text_017",
         "label": "Link text — let's talk",
         "widget": "text"
-      }
+      },
+      { "key": "text_018", "label": "Heading — Awards and recognition", "widget": "string" },
+      { "key": "text_019", "label": "Innovate100 date and location", "widget": "string" },
+      { "key": "text_020", "label": "Innovate100 title", "widget": "string" },
+      { "key": "text_021", "label": "Innovate100 description", "widget": "text" },
+      { "key": "text_022", "label": "Urban Innovation Fund date", "widget": "string" },
+      { "key": "text_023", "label": "Urban Innovation Fund title", "widget": "string" },
+      { "key": "text_024", "label": "Urban Innovation Fund description", "widget": "text" },
+      { "key": "text_025", "label": "World Bank date and location", "widget": "string" },
+      { "key": "text_026", "label": "World Bank title", "widget": "string" },
+      { "key": "text_027", "label": "World Bank description", "widget": "text" }
+    ]
+  },
+  {
+    "filename": "credentials.html",
+    "slug": "credentials",
+    "label": "Certifications & training",
+    "fields": [
+      { "key": "seoTitle", "label": "Browser and search title", "widget": "string" },
+      { "key": "seoDescription", "label": "Search description", "widget": "text" },
+      { "key": "text_001", "label": "Section label", "widget": "string" },
+      { "key": "text_002", "label": "Page title", "widget": "string" },
+      { "key": "text_003", "label": "Page introduction", "widget": "text" },
+      { "key": "text_004", "label": "Credentials introduction", "widget": "text" },
+      { "key": "text_005", "label": "Certifications heading", "widget": "string" },
+      { "key": "text_006", "label": "AWS issuer", "widget": "string" },
+      { "key": "text_007", "label": "AWS credential", "widget": "string" },
+      { "key": "text_008", "label": "AWS description", "widget": "text" },
+      { "key": "text_009", "label": "Wharton issuer", "widget": "string" },
+      { "key": "text_010", "label": "Wharton certificate", "widget": "string" },
+      { "key": "text_011", "label": "Wharton description", "widget": "text" },
+      { "key": "text_012", "label": "Google issuer", "widget": "string" },
+      { "key": "text_013", "label": "Google certificate", "widget": "string" },
+      { "key": "text_014", "label": "Google description", "widget": "text" },
+      { "key": "text_015", "label": "How this learning shows up heading", "widget": "string" },
+      { "key": "text_016", "label": "How this learning shows up copy", "widget": "text" }
     ]
   },
   {
